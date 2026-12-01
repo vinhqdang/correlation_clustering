@@ -8,3 +8,10 @@
 - Policy reminders: no simultaneous submission elsewhere (conference or other journal); no submission or publication fee; open access optional after acceptance
 - Open items at submission: Funding wording and affiliation (British University Vietnam vs RMIT) were left to the author; the author had not yet decided on an LLM-use statement
 - To add when known: manuscript ID, handling editor, decision dates
+
+## Decision: Algorithmica
+- Outcome: desk reject (no external review), editor Mohammad Hajiaghayi
+- Reason given: the journal targets papers at the level of top algorithms conferences; after a quick review / a quick expert opinion the editor judged the paper below that bar, and rejected without full refereeing so that it can be submitted elsewhere quickly
+- No reviewer comments were attached
+- Springer offered a transfer recommendation to other journals (journal names not recorded here)
+- Noted: 2026-12-01
