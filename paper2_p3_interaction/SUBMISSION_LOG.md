@@ -15,3 +15,8 @@
 - No reviewer comments were attached
 - Springer offered a transfer recommendation to other journals (journal names not recorded here)
 - Noted: 2026-12-01
+
+## Transfer: Theory of Computing Systems
+- Springer transfer recommendation list (2026-12-01): European Journal of Mathematics, computational complexity, Aequationes mathematicae, Theory of Computing Systems, Operations Research Forum
+- Chosen target: Theory of Computing Systems (scope lists parameterized complexity and graph algorithms; single-blind review; LaTeX only; no submission/publication fee; RMIT has open-access funding)
+- Package: submission_tocs/manuscript_latex_flat.zip (flat LaTeX source, no subfolders, as the ToCS LaTeX instructions require; 113 pages), submission_tocs/manuscript.pdf, submission_tocs/cover_letter.pdf (mentions the Algorithmica decline and the transfer)
