@@ -20,7 +20,7 @@ After editing $\{ab,ac\}$ the edges on $\{a,b,c\}$ are $bc,ac$, after $\{bc,ac\}
 \end{proof}
 Hence in every solution each $x_i$ is one of these five sets (its triple $V(P_i)$ must be a cluster graph), and the variables of the dynamic programs below may range over five values; this changes no solution and no cost.
 
-The natural parameter of the CSP is therefore the treewidth of its primal graph, which is at most $w$; the ETH bound of Section~\ref{sec:limits} is stated for $I(H)$.
+The natural parameter of the CSP is therefore the treewidth of its primal graph, which is at most $w$; the transfer bound of Section~\ref{sec:limits} is stated for $I(H)$.
 
 \begin{lemma}[Dynamic programming over $I(H)$]\label{lem:dp}
 Let there be one variable $x_i$ per member, with a domain $\mathcal D_i$ of size at most $d$ and a unary cost $\gamma_i:\mathcal D_i\to\mathbb N$, and let $\mathcal C$ be a set of constraints, each given by a test of its satisfaction on $\prod\mathcal D_i$ in polynomial time, whose scope is a clique of $I(H)$. Given a tree decomposition of $I(H)$ of width $w$, a satisfying assignment of minimum total cost is found in time $d^{w+1}(|H|+|\mathcal C|)^{O(1)}$.

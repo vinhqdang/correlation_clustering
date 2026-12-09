@@ -15,10 +15,10 @@ Thm~\ref{thm:CB0} (certificates $\le12$ at $\ell=0$) & soft-triangle-free & $\el
 Thm~\ref{thm:CE} (unbounded minimal certificates, $c=2$) & explicit family & -- & proved; block structure by computer; the value $|H|+1$ and the connected $\ell=1$ family are supported by experiments only\\
 Lemma~\ref{lem:R5} (no conservative NU) & $c\ge3$ language & -- & proved\\
 Thm~\ref{thm:B}, \ref{thm:C} (abstract W[1]-hardness; tunnels cannot realise it without soft triangles) & abstract; soft-triangle-free tunnel model & -- & proved; remarks (iv), (v) are heuristic\\
-\textbf{Thm~\ref{thm:hard}} (W[1]-hardness in $\ell+w$, $\ell+\mathrm{pw}$, $\ell+c$; no $f(\ell,w)n^{o(\sqrt\ell)}$ under ETH, Cor.~\ref{cor:hardeth}) & pair-maximal $H$, $c\le4p+2$, $\ell=k^2$ & -- & \textbf{proved, computer-assisted}: Lemma~\ref{lem:hchain} (transfer matrix, finite checks for $m\le60$), Lemma~\ref{lem:hprof}, counts of Lemma~\ref{lem:hpar}; the rest by hand; Lean~4 checks the counting core of Thm~\ref{thm:hS}, the Grid Tiling encoding, the chain lemma for $m\le9$ and the matrix algebra, not the graph-level statements (Section~\ref{sec:lean})\\
+\textbf{Thm~\ref{thm:hard}} (W[1]-hardness in $\ell+w$, $\ell+\mathrm{pw}$, $\ell+c$; no $f(\ell,w)n^{o(\sqrt\ell)}$ under CH, Cor.~\ref{cor:hardeth}) & pair-maximal $H$, $c\le4p+2$, $\ell=k^2$ & -- & \textbf{proved, computer-assisted}: Lemma~\ref{lem:hchain} (transfer matrix, finite checks for $m\le60$), Lemma~\ref{lem:hprof}, counts of Lemma~\ref{lem:hpar}; the rest by hand; Lean~4 checks the counting core of Thm~\ref{thm:hS}, the Grid Tiling encoding, the chain lemma for $m\le9$ and the matrix algebra, not the graph-level statements (Section~\ref{sec:lean})\\
 Remark~\ref{rem:hchaincore} (chain with unbounded core, bounded $c$ and width) & single chain, $p\ge8$ & -- & follows from the proof of Prop.~\ref{prop:hTR}\\
 Thm~\ref{thm:F} (forests, conditional) & forest $I(H)$ & BC, oracle (O) & implication proved; BC, (O) open\\
-Thm~\ref{thm:eth}, Prop.~\ref{prop:w0} (ETH; $w$ alone) & input $H$ & -- & proved from~\cite{LPS23}\\
+Thm~\ref{thm:eth} (transfer to 3-SAT), Prop.~\ref{prop:w0} ($w$ alone) & input $H$ & -- & proved from~\cite{LPS23}\\
 Thm~\ref{thm:K} (components, kernel) & input $H$ & -- & proved; cites~\cite{BFK18} Lemma~6.3, \cite{Boe12}, \cite{CM12}\\
 Thm~\ref{thm:three} (components of any size) & input $H$ & -- & proved; cites~\cite{BFK18} Lemma~6.3\\
 Thm~\ref{thm:nl} ($n^{\ell}$ algorithm) & input $H$ (via $H'$) & -- & proved\\
@@ -32,11 +32,11 @@ Lemma~\ref{lem:rpex}, \ref{lem:rptwin}, Cor.~\ref{cor:rpP3}, Lemma~\ref{lem:rpwi
 Lemma~\ref{lem:rpdisp} (displacement, single edit) & pair-maximal $H$ & optimal & proved; iteration and termination open\\
 Prop.~\ref{prop:rpFAR}, \ref{prop:rpSp} (FAR and $\mathrm{Sp}(F)$ repack) & explicit instances & -- & proved; verified by computer for $m\le9$ and $F\in\{$triangle, $K_4$, $K_{3,3}\}$\\
 Thm~\ref{thm:rpPL}, Cor.~\ref{cor:rpstatic} (one-sided local algorithm) & pair-maximal $H$ & promise: optimum in $\mathcal S$ & proved; one-sided, promise untestable\\
-Thm~\ref{thm:rpN} (no repacking bounded in $\ell$) & any $H$, $\ell=0$ & $\mathrm P\ne\mathrm{NP}$ resp.\ ETH & proved from~\cite{LPS23}\\
+Thm~\ref{thm:rpN} (no repacking bounded in $\ell$) & any $H$, $\ell=0$ & $\mathrm P\ne\mathrm{NP}$ resp.\ hypothesis of (b) & proved from~\cite{LPS23}\\
 Prop.~\ref{prop:rpnf}, \ref{prop:rpaug} (naive normal form false; augmentation depth $m$) & explicit instances & -- & proved; small cases verified by computer\\
 \textbf{FPT in $\ell+w$} (the main question) & & & \textbf{no unless $\mathrm{FPT}=\mathrm{W[1]}$} (Thm~\ref{thm:hard})\\
 Hardness at bounded $c$, in particular $c=2$ (Open Problem~\ref{op:boundc}) & & & \textbf{open}\\
-Exact exponent under ETH (Open Problem~\ref{op:eth}): $N^{o(\sqrt\ell)}$ excluded, $N^{\ell}$ achieved & & & \textbf{open}\\
+Exact exponent under CH (Open Problem~\ref{op:eth}): $N^{o(\sqrt\ell)}$ excluded, $N^{\ell}$ achieved & & & \textbf{open}\\
 Reduction lemma (Open Problem~\ref{op:ML}) & & & \textbf{no unless $\mathrm{FPT}=\mathrm{W[1]}$}\\
 Positions of T2 / deleted pointers (Open Problem~\ref{op:T2}) & & & \textbf{open on restricted classes}; no in general unless $\mathrm{FPT}=\mathrm{W[1]}$\\
 LOC (Open Problem~\ref{op:LOC}); implies FPT (Prop.~\ref{prop:rpLOC}) & & & \textbf{no unless $\mathrm{FPT}=\mathrm{W[1]}$} (Cor.~\ref{cor:rpLOCno})\\

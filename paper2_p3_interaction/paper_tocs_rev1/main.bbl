@@ -1,6 +1,6 @@
 %% BioMed_Central_Bib_Style_v1.01
 
-\begin{thebibliography}{19}
+\begin{thebibliography}{25}
 % BibTex style file: bmc-mathphys.bst (version 2.1), 2014-07-24
 \ifx \bisbn   \undefined \def \bisbn  #1{ISBN #1}\fi
 \ifx \binits  \undefined \def \binits#1{#1}\fi
@@ -79,6 +79,92 @@
 \endbibitem
 
 %%% 3
+\bibitem[\protect\citeauthoryear{Chen et~al.}{2006}]{CHKX06}
+\begin{barticle}
+\bauthor{\bsnm{Chen}, \binits{J.}},
+\bauthor{\bsnm{Huang}, \binits{X.}},
+\bauthor{\bsnm{Kanj}, \binits{I.A.}},
+\bauthor{\bsnm{Xia}, \binits{G.}}:
+\batitle{Strong computational lower bounds via parameterized complexity}.
+\bjtitle{Journal of Computer and System Sciences}
+\bvolume{72}(\bissue{8}),
+\bfpage{1346}--\blpage{1367}
+(\byear{2006})
+\doiurl{10.1016/j.jcss.2006.04.007}
+\end{barticle}
+\endbibitem
+
+%%% 4
+\bibitem[\protect\citeauthoryear{Impagliazzo et~al.}{2001}]{IPZ01}
+\begin{barticle}
+\bauthor{\bsnm{Impagliazzo}, \binits{R.}},
+\bauthor{\bsnm{Paturi}, \binits{R.}},
+\bauthor{\bsnm{Zane}, \binits{F.}}:
+\batitle{Which problems have strongly exponential complexity?}
+\bjtitle{Journal of Computer and System Sciences}
+\bvolume{63}(\bissue{4}),
+\bfpage{512}--\blpage{530}
+(\byear{2001})
+\doiurl{10.1006/jcss.2001.1774}
+\end{barticle}
+\endbibitem
+
+%%% 5
+\bibitem[\protect\citeauthoryear{{OpenAI}}{2026}]{OpenAI26}
+\begin{botherref}
+\oauthor{\bsnm{{OpenAI}}}:
+The Exponential Time Hypothesis is False.
+\url{https://github.com/openai/math/tree/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026}.
+Preprint, 17 October 2026, revised 25 October 2026. Accessed 9 December 2026
+(2026)
+\end{botherref}
+\endbibitem
+
+%%% 6
+\bibitem[\protect\citeauthoryear{{Anthropic}}{2026}]{Anthropic26}
+\begin{botherref}
+\oauthor{\bsnm{{Anthropic}}}:
+A $2^{o(n)}$ time algorithm for 3-SAT.
+\url{https://github.com/anthropics/formal-math/tree/main/eth}.
+Accessed 9 December 2026
+(2026)
+\end{botherref}
+\endbibitem
+
+%%% 7
+\bibitem[\protect\citeauthoryear{Toledo}{2026}]{Toledo26}
+\begin{botherref}
+\oauthor{\bsnm{Toledo}, \binits{C.}}:
+Two claimed refutations of the Exponential Time Hypothesis, checked.
+\url{https://carlostoledo.co/eth/}.
+Web page. Accessed 9 December 2026
+(2026)
+\end{botherref}
+\endbibitem
+
+%%% 8
+\bibitem[\protect\citeauthoryear{Hatami}{2026}]{Hatami26}
+\begin{botherref}
+\oauthor{\bsnm{Hatami}, \binits{H.}}:
+Refutation of the Exponential Time Hypothesis.
+\url{https://www.cs.mcgill.ca/~hatami/expositions/ETH.pdf}.
+Lecture notes, McGill University, 18 November 2026. Accessed 9 December 2026
+(2026)
+\end{botherref}
+\endbibitem
+
+%%% 9
+\bibitem[\protect\citeauthoryear{O'Donnell}{2026}]{ODonnell26}
+\begin{botherref}
+\oauthor{\bsnm{O'Donnell}, \binits{R.}}:
+Some exposition of ``The Exponential Time Hypothesis Is False''.
+\url{https://www.cs.cmu.edu/~odonnell/some_eth_false_exposition.pdf}.
+30 October 2026. Accessed 9 December 2026
+(2026)
+\end{botherref}
+\endbibitem
+
+%%% 10
 \bibitem[\protect\citeauthoryear{Firbas et~al.}{2024}]{Split24}
 \begin{bchapter}
 \bauthor{\bsnm{Firbas}, \binits{A.}},
@@ -97,7 +183,7 @@ pp. \bfpage{226}--\blpage{239}
 \end{bchapter}
 \endbibitem
 
-%%% 4
+%%% 11
 \bibitem[\protect\citeauthoryear{Crespelle et~al.}{2023}]{Crespelle23}
 \begin{barticle}
 \bauthor{\bsnm{Crespelle}, \binits{C.}},
@@ -115,7 +201,7 @@ pp. \bfpage{226}--\blpage{239}
 \end{barticle}
 \endbibitem
 
-%%% 5
+%%% 12
 \bibitem[\protect\citeauthoryear{Blaha et~al.}{2026}]{BGGHW26}
 \begin{botherref}
 \oauthor{\bsnm{Blaha}, \binits{J.}},
@@ -129,7 +215,7 @@ arXiv:2602.15683
 \end{botherref}
 \endbibitem
 
-%%% 6
+%%% 13
 \bibitem[\protect\citeauthoryear{Garvardt and Komusiewicz}{2026}]{GK26}
 \begin{bchapter}
 \bauthor{\bsnm{Garvardt}, \binits{J.}},
@@ -145,7 +231,7 @@ p. \bfpage{17}
 \end{bchapter}
 \endbibitem
 
-%%% 7
+%%% 14
 \bibitem[\protect\citeauthoryear{Komusiewicz and Uhlmann}{2012}]{KU12}
 \begin{barticle}
 \bauthor{\bsnm{Komusiewicz}, \binits{C.}},
@@ -159,7 +245,7 @@ p. \bfpage{17}
 \end{barticle}
 \endbibitem
 
-%%% 8
+%%% 15
 \bibitem[\protect\citeauthoryear{Guo}{2009}]{Guo09}
 \begin{barticle}
 \bauthor{\bsnm{Guo}, \binits{J.}}:
@@ -172,7 +258,7 @@ p. \bfpage{17}
 \end{barticle}
 \endbibitem
 
-%%% 9
+%%% 16
 \bibitem[\protect\citeauthoryear{Fellows et~al.}{2007}]{FLRS07}
 \begin{bchapter}
 \bauthor{\bsnm{Fellows}, \binits{M.R.}},
@@ -188,7 +274,7 @@ pp. \bfpage{312}--\blpage{321}
 \end{bchapter}
 \endbibitem
 
-%%% 10
+%%% 17
 \bibitem[\protect\citeauthoryear{Grohe and Marx}{2009}]{GM09}
 \begin{barticle}
 \bauthor{\bsnm{Grohe}, \binits{M.}},
@@ -202,7 +288,7 @@ pp. \bfpage{312}--\blpage{321}
 \end{barticle}
 \endbibitem
 
-%%% 11
+%%% 18
 \bibitem[\protect\citeauthoryear{Bodlaender}{1996}]{Bod96}
 \begin{barticle}
 \bauthor{\bsnm{Bodlaender}, \binits{H.L.}}:
@@ -216,7 +302,7 @@ pp. \bfpage{312}--\blpage{321}
 \end{barticle}
 \endbibitem
 
-%%% 12
+%%% 19
 \bibitem[\protect\citeauthoryear{Cygan et~al.}{2015}]{Cygan15}
 \begin{bbook}
 \bauthor{\bsnm{Cygan}, \binits{M.}},
@@ -234,7 +320,7 @@ pp. \bfpage{312}--\blpage{321}
 \end{bbook}
 \endbibitem
 
-%%% 13
+%%% 20
 \bibitem[\protect\citeauthoryear{Korhonen}{2021}]{Kor21}
 \begin{bchapter}
 \bauthor{\bsnm{Korhonen}, \binits{T.}}:
@@ -247,22 +333,7 @@ pp. \bfpage{184}--\blpage{192}
 \end{bchapter}
 \endbibitem
 
-%%% 14
-\bibitem[\protect\citeauthoryear{Impagliazzo et~al.}{2001}]{IPZ01}
-\begin{barticle}
-\bauthor{\bsnm{Impagliazzo}, \binits{R.}},
-\bauthor{\bsnm{Paturi}, \binits{R.}},
-\bauthor{\bsnm{Zane}, \binits{F.}}:
-\batitle{Which problems have strongly exponential complexity?}
-\bjtitle{Journal of Computer and System Sciences}
-\bvolume{63}(\bissue{4}),
-\bfpage{512}--\blpage{530}
-(\byear{2001})
-\doiurl{10.1006/jcss.2001.1774}
-\end{barticle}
-\endbibitem
-
-%%% 15
+%%% 21
 \bibitem[\protect\citeauthoryear{Jeavons et~al.}{1998}]{JCC98}
 \begin{barticle}
 \bauthor{\bsnm{Jeavons}, \binits{P.}},
@@ -277,7 +348,7 @@ pp. \bfpage{184}--\blpage{192}
 \end{barticle}
 \endbibitem
 
-%%% 16
+%%% 22
 \bibitem[\protect\citeauthoryear{B{\"o}cker}{2012}]{Boe12}
 \begin{barticle}
 \bauthor{\bsnm{B{\"o}cker}, \binits{S.}}:
@@ -290,7 +361,7 @@ pp. \bfpage{184}--\blpage{192}
 \end{barticle}
 \endbibitem
 
-%%% 17
+%%% 23
 \bibitem[\protect\citeauthoryear{Chen and Meng}{2012}]{CM12}
 \begin{barticle}
 \bauthor{\bsnm{Chen}, \binits{J.}},
@@ -304,7 +375,7 @@ pp. \bfpage{184}--\blpage{192}
 \end{barticle}
 \endbibitem
 
-%%% 18
+%%% 24
 \bibitem[\protect\citeauthoryear{Robbins}{1939}]{Rob39}
 \begin{barticle}
 \bauthor{\bsnm{Robbins}, \binits{H.E.}}:
@@ -318,7 +389,7 @@ pp. \bfpage{184}--\blpage{192}
 \end{barticle}
 \endbibitem
 
-%%% 19
+%%% 25
 \bibitem[\protect\citeauthoryear{Baker and Pixley}{1975}]{BP75}
 \begin{barticle}
 \bauthor{\bsnm{Baker}, \binits{K.A.}},
