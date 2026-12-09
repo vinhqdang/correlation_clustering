@@ -1,0 +1,42 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\begin{document}
+\textbf{Response to the editor}\\
+Submission ID 9ccca444-c0f2-4e4b-b9ca-6eb4e6c38832\\
+``Cluster Editing above a $P_3$ packing: W[1]-hardness in the excess and the treewidth of the intersection graph''
+
+Dear Professor Kawachi,
+
+Thank you for the assessment and for the two points raised. I address them below; the editor's comments are in italics.
+
+\medskip
+\textbf{Point (1).} \emph{Please provide an explicit explanation of the current status regarding ETH in the Introduction, citing appropriate sources.}
+
+\textbf{Response.} I have added Section~1.2, ``Status of the Exponential Time Hypothesis''. It cites the OpenAI preprint (17~October~2026, revised 25~October~2026), the Anthropic repository with its Lean~4 formalization, the report of C.~Toledo on checking the two formal proofs, and the expositions of H.~Hatami (18~November~2026) and R.~O'Donnell (30~October~2026). It states that proofs refuting ETH have been published, that their formal proofs have been reported as checked against their own formal statements, and that, to my knowledge, no peer-reviewed paper or final independent verification report had appeared at the time of writing (9~December~2026). I could not find a public source for the verification led by Impagliazzo, Paturi and Williams, so the manuscript does not name it; I would be glad to add a citation if one is available.
+
+I have also revised every statement of the paper that used ETH, so that each keeps a precise meaning if the refutation is confirmed:
+\begin{itemize}
+\item The main result, W[1]-hardness of the problem parameterized by $\ell+\mathrm{tw}(I(H))$, $\ell+\mathrm{pw}(I(H))$ and $\ell+c$ (Theorem~5.1), assumes only $\mathrm{FPT}\neq\mathrm{W[1]}$ and does not depend on ETH. This is now stated explicitly.
+\item The lower bound $N^{o(\sqrt{\ell})}$ (Corollary~5.2) is now proved under the hypothesis that $k$-Clique has no $f(k)n^{o(k)}$ algorithm, via the parameter-preserving reductions from $k$-Clique to Grid Tiling with $\le$. ETH implies this hypothesis (Chen, Huang, Kanj and Xia, 2006); the announced subexponential algorithms for 3-SAT are not known to give an $f(k)n^{o(k)}$ algorithm for $k$-Clique.
+\item The lower bound in the exponent for $\ell=0$ (Theorem~4.1) is now an unconditional transfer: an algorithm with running time $2^{g(\mathrm{tw}(I(H)))}n^{O(1)}$ yields, for every $\varepsilon>0$, an algorithm for 3-SAT with running time $2^{\varepsilon N+g(C_\varepsilon N)}$. The bound $2^{o(\mathrm{tw})}$ is stated only as the consequence under ETH, and a remark explains that this consequence becomes vacuous if the refutation is confirmed.
+\item The width lower bound for repacking (Theorem~O.15(b)) now uses only the hypothesis that 3-SAT with $O(N)$ clauses has no $2^{O(N^{1-\delta})}$ algorithm, which is weaker than ETH and is not contradicted by the announced $2^{O(N(\log\log N)^2/\sqrt{\log N})}$ algorithms.
+\item Statements about the Strong ETH now note that it implies ETH; the corresponding open problem is phrased as a question about the base of the exponent.
+\end{itemize}
+The abstract, the main theorem in the introduction, the summary table and the open problems were updated accordingly.
+
+\medskip
+\textbf{Point (2).} \emph{Please confirm whether AI, including large language models, was utilized in the writing of this paper, and if so declare the details of its use.}
+
+\textbf{Response.} [TO BE WRITTEN BY THE AUTHOR.]
+
+\medskip
+Sincerely,\\
+Quang-Vinh Dang\\
+British University Vietnam, Hung Yen, Vietnam\\
+vinh.dq4@buv.edu.vn
+\end{document}

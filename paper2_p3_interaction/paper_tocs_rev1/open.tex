@@ -13,7 +13,7 @@ Is there $K(\ell,D)$ such that a certificate of at most $K$ remote pairs always 
 Corollary~\ref{cor:hardeth} excludes $f(\ell,w)N^{o(\sqrt\ell)}$ (from $\ell=k^2$), while the algorithms run in time $N^{2\ell+O(1)}$ resp.\ $N^{\ell+O(1)}$ times $f(\ell,w)$. Is there an algorithm with exponent $O(\sqrt\ell)$, or is $N^{o(\ell)}$ excluded? A reduction with $\ell=O(k)$ would be needed for the latter.
 \end{problem}
 \begin{problem}[Base of the exponent]\label{op:seth}
-For $\ell=0$, does a $(3-\varepsilon)^{w}n^{O(1)}$ algorithm exist, or is there a SETH-type lower bound? Theorem~\ref{thm:eth} gives only the exponent.
+For $\ell=0$, does a $(3-\varepsilon)^{w}n^{O(1)}$ algorithm exist for some $\varepsilon>0$? This concerns the base of the exponent and is not claimed as a lower bound under SETH; SETH implies ETH, so a refutation of ETH would also refute SETH. Theorem~\ref{thm:eth} gives only the exponent.
 \end{problem}
 \begin{problem}[$w=1$ with unbounded tree components]\label{op:forest}
 If $I(H)$ is a forest with components of unbounded size, is CEaMP fixed-parameter tractable in $\ell$? For forests there is no soft triangle: $\ell=0$ is polynomial, the far-lift model is fixed-parameter tractable (Theorem~\ref{thm:U}), and the full problem is fixed-parameter tractable conditionally on BC and the oracle (O) (Theorem~\ref{thm:F}); the question is thus reduced to Open Problem~\ref{op:BC}.
