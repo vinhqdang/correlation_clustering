@@ -23,3 +23,9 @@
 - Submitted (transfer confirmed by the author): 2026-12-01, files from submission_tocs/
 - Affiliation on the paper: British University Vietnam (kept by the author's choice, although the Springer account shows RMIT; RMIT open-access funding may therefore not apply)
 - To add when known: manuscript ID, handling editor, decision dates
+
+## ToCS decision and revision
+- Submission ID 9ccca444-c0f2-4e4b-b9ca-6eb4e6c38832; decision: minor revision (editor Akinori Kawachi), deadline 23 Dec 2026
+- Point (1), status of ETH: done in paper_tocs_rev1/ (new Section 1.2; lower bounds restated under the Clique hypothesis, as an unconditional transfer, or under a weaker 3-SAT hypothesis; W[1]-hardness independent of ETH)
+- Point (2), AI use: the author will write the declaration and the corresponding part of the response letter
+- Package: revision_tocs/ (manuscript_latex_flat_revised.zip, manuscript_revised.pdf, response_letter.tex/.pdf with point (2) left for the author)
