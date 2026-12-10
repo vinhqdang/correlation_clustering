@@ -27,8 +27,8 @@
 ## ToCS decision and revision
 - Submission ID 9ccca444-c0f2-4e4b-b9ca-6eb4e6c38832; decision: minor revision (editor Akinori Kawachi), deadline 23 Dec 2026
 - Point (1), status of ETH: done in paper_tocs_rev1/ (new Section 1.2; lower bounds restated under the Clique hypothesis, as an unconditional transfer, or under a weaker 3-SAT hypothesis; W[1]-hardness independent of ETH)
-- Point (2), AI use: the author will write the declaration and the corresponding part of the response letter
-- Package: revision_tocs/ (manuscript_latex_flat_revised.zip, manuscript_revised.pdf, response_letter.tex/.pdf with point (2) left for the author)
-- Revision submitted by the author: 2026-12-10 (before the 23 Dec 2026 deadline). Point (2) on AI use and the corresponding declaration were written by the author; the final submitted files may differ from revision_tocs/ in those parts.
+- Point (2), AI use: done in paper_tocs_rev1/main.tex ("Use of AI tools" under Statements and Declarations) and revision_tocs/response_letter.tex
+- Package: revision_tocs/ (manuscript_latex_flat_revised.zip with single self-contained main.tex + sn-jnl.cls, manuscript_revised.pdf, response_letter.tex/.pdf)
+- Revision submitted by the author: 2026-12-10 (before the 23 Dec 2026 deadline), using the finalized files in revision_tocs/.
 - Reading guide for the main proof: notes/proof_guide_vi.md
 - To add when known: next decision and date

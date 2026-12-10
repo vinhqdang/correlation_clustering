@@ -9,7 +9,7 @@ A \emph{packing} $H=\{P_1,\dots,P_p\}$ is a set of induced $P_3$'s $P_i=(a_i,b_i
 Given $G$, a modification-disjoint packing $H$ and $\ell\ge 0$, decide whether there is a solution $S$ with $|S|\le |H|+\ell$ (the convention of~\cite{LPS23}; $\ell$ is the \emph{excess}). We call $(G,H,\ell)$ a \emph{YES instance} if $\OPT(G)\le|H|+\ell$.
 
 \runinhead{The intersection graph.}
-The \emph{intersection graph} $I(H)$ has node set $H$ and an edge $PP'$ iff $V(P)\cap V(P')\ne\emptyset$. The members through one vertex form a clique of $I(H)$; hence (Helly property of tree decompositions) they lie in a common bag. Put $c=c(H)=\max_v|\{P\ni v\}|$ and $w=\tw(I(H))$ (with $w=0$ if $I(H)$ has no edge), so $c\le w+1$. Tree decompositions of width $w$ are assumed \emph{given} in the algorithmic statements; one of width $w$ is computed in time $2^{O(w^3)}n$~\cite{Bod96,Cygan15}, and one of width at most $2w+1$ in time $2^{O(w)}n$~\cite{Kor21}, which would change the bases below (e.g.\ $7^{w+1}$ to $7^{2w+2}$).
+The \emph{intersection graph} $I(H)$ has node set $H$ and an edge $PP'$ iff $V(P)\cap V(P')\ne\emptyset$. The members through one vertex form a clique of $I(H)$; hence (Helly property of tree decompositions) they lie in a common bag. Put $c=c(H)=\max_v|\{P\ni v\}|$ and $w=\tw(I(H))$ (with $w=0$ if $I(H)$ has no edge), so $c\le w+1$. Tree decompositions of width $w$ are assumed \emph{given} in the algorithmic statements; one of width $w$ is computed in time $2^{O(w^3)}n$~\cite{Bod96,Cygan15}, and one of width at most $2w+1$ in time $2^{O(w)}n$~\cite{Kor21}, which would change the bases below (e.g.\ $5^{w+1}$ to $5^{2w+2}$).
 
 \begin{lemma}[Degrees]\label{lem:deg}
 For every vertex $v$, $|Q(v)|=2\,|\{P\in H:v\in V(P)\}|$. Hence $D(H):=\max_v|Q(v)|=2c\le 2(w+1)$.
