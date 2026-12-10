@@ -29,3 +29,6 @@
 - Point (1), status of ETH: done in paper_tocs_rev1/ (new Section 1.2; lower bounds restated under the Clique hypothesis, as an unconditional transfer, or under a weaker 3-SAT hypothesis; W[1]-hardness independent of ETH)
 - Point (2), AI use: the author will write the declaration and the corresponding part of the response letter
 - Package: revision_tocs/ (manuscript_latex_flat_revised.zip, manuscript_revised.pdf, response_letter.tex/.pdf with point (2) left for the author)
+- Revision submitted by the author: 2026-12-10 (before the 23 Dec 2026 deadline). Point (2) on AI use and the corresponding declaration were written by the author; the final submitted files may differ from revision_tocs/ in those parts.
+- Reading guide for the main proof: notes/proof_guide_vi.md
+- To add when known: next decision and date
