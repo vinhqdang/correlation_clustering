@@ -21,8 +21,7 @@ Abbas A, Swoboda P (2023) {ClusterFuG}: Clustering fully connected graphs by
 \bibitem[{Ailon et~al.(2008)Ailon, Charikar, and Newman}]{AilonCN08}
 Ailon N, Charikar M, Newman A (2008) Aggregating inconsistent information:
   Ranking and clustering. Journal of the ACM 55(5):1--27.
-  \doi{10.1145/1411509.1411513}, article~23. Conference version: STOC 2005, pp.
-  684--693, doi:10.1145/1060590.1060692
+  \doi{10.1145/1411509.1411513}, article~23
 
 \bibitem[{Applegate et~al.(2001)Applegate, Bixby, Chv{\'a}tal, and
   Cook}]{ApplegateBCC01localcuts}
@@ -40,8 +39,7 @@ Applegate D, D{\'\i}az M, Hinder O, et~al (2021) Practical large-scale linear
 
 \bibitem[{Bansal et~al.(2004)Bansal, Blum, and Chawla}]{BansalBC04}
 Bansal N, Blum A, Chawla S (2004) Correlation clustering. Machine Learning
-  56(1-3):89--113. \doi{10.1023/B:MACH.0000033116.57574.95}, conference
-  version: FOCS 2002, pp. 238--247, doi:10.1109/SFCS.2002.1181947
+  56(1-3):89--113. \doi{10.1023/B:MACH.0000033116.57574.95}
 
 \bibitem[{Bastos et~al.(2016)Bastos, Ochi, Protti, Subramanian, Martins, and
   Pinheiro}]{BastosOPSMP16}
@@ -126,8 +124,7 @@ Blondel VD, Guillaume JL, Lambiotte R, et~al (2008) Fast unfolding of
 
 \bibitem[{B{\"o}cker(2012)}]{Bocker12golden}
 B{\"o}cker S (2012) A golden ratio parameterized algorithm for cluster editing.
-  Journal of Discrete Algorithms 16:79--89. \doi{10.1016/j.jda.2012.04.005},
-  conference version: IWOCA 2011, doi:10.1007/978-3-642-25011-8\_7
+  Journal of Discrete Algorithms 16:79--89. \doi{10.1016/j.jda.2012.04.005}
 
 \bibitem[{B{\"o}cker and Baumbach(2013)}]{BockerB13}
 B{\"o}cker S, Baumbach J (2013) Cluster editing. In: The Nature of Computation.
@@ -138,8 +135,7 @@ B{\"o}cker S, Baumbach J (2013) Cluster editing. In: The Nature of Computation.
   Truss}]{BockerBBT09weighted}
 B{\"o}cker S, Briesemeister S, Bui QBA, et~al (2009) Going weighted:
   Parameterized algorithms for cluster editing. Theoretical Computer Science
-  410(52):5467--5480. \doi{10.1016/j.tcs.2009.05.006}, conference version:
-  COCOA 2008, pp. 1--12, doi:10.1007/978-3-540-85097-7\_1
+  410(52):5467--5480. \doi{10.1016/j.tcs.2009.05.006}
 
 \bibitem[{B{\"o}cker et~al.(2011)B{\"o}cker, Briesemeister, and
   Klau}]{BockerBK11exact}
@@ -166,8 +162,7 @@ Cambus M, Kuhn F, Lindy E, et~al (2024) A $(3+\varepsilon)$-approximate
 Cao N, Cohen-Addad V, Lee E, et~al (2024) Understanding the cluster linear
   program for correlation clustering. In: Proceedings of the 56th Annual ACM
   Symposium on Theory of Computing (STOC), pp 1605--1616,
-  \doi{10.1145/3618260.3649749}, conference version claims 1.437; arXiv v3
-  (2025) reports a gap in that proof and proves 1.485,
+  \doi{10.1145/3618260.3649749},
   {\href{https://arxiv.org/abs/2404.17509}{{arXiv:2404.17509}}}
 
 \bibitem[{Cao et~al.(2025)Cao, Cohen-Addad, Li, Lee, Lolck, Newman, Thorup,
@@ -185,8 +180,7 @@ Cao Y, Chen J (2012) Cluster editing: Kernelization based on edge cuts.
 \bibitem[{Charikar et~al.(2005)Charikar, Guruswami, and Wirth}]{CharikarGW05}
 Charikar M, Guruswami V, Wirth A (2005) Clustering with qualitative
   information. Journal of Computer and System Sciences 71(3):360--383.
-  \doi{10.1016/j.jcss.2004.10.012}, conference version: FOCS 2003, pp.
-  524--533, doi:10.1109/SFCS.2003.1238225
+  \doi{10.1016/j.jcss.2004.10.012}
 
 \bibitem[{Chawla et~al.(2015)Chawla, Makarychev, Schramm, and
   Yaroslavtsev}]{ChawlaMSY15}
@@ -198,9 +192,7 @@ Chawla S, Makarychev K, Schramm T, et~al (2015) Near optimal {LP} rounding
 
 \bibitem[{Chen and Meng(2012)}]{ChenM12kernel}
 Chen J, Meng J (2012) A 2k kernel for the cluster editing problem. Journal of
-  Computer and System Sciences 78(1):211--220.
-  \doi{10.1016/j.jcss.2011.04.001}, conference version: COCOON 2010,
-  doi:10.1007/978-3-642-14031-0\_49
+  Computer and System Sciences 78(1):211--220. \doi{10.1016/j.jcss.2011.04.001}
 
 \bibitem[{Cheung et~al.(2017)Cheung, Gleixner, and Steffy}]{CheungGS17vipr}
 Cheung KKH, Gleixner A, Steffy DE (2017) Verifying integer programming results.
@@ -286,8 +278,7 @@ Galinier P, Hao JK (1999) Hybrid evolutionary algorithms for graph coloring.
 
 \bibitem[{Garc{\'\i}a-Soriano and Schohn(2026)}]{GarciaSorianoS26}
 Garc{\'\i}a-Soriano D, Schohn A (2026) Approximate dual separation for the
-  cluster {LP}: a 1.387 approximation for correlation clustering. arXiv
-  preprint arXiv:2607.27829,
+  cluster {LP}: a 1.387 approximation for correlation clustering.
   {\href{https://arxiv.org/abs/2607.27829}{{arXiv:2607.27829}}}
 
 \bibitem[{Garg and K{\"o}nemann(2007)}]{GargK07}
@@ -352,7 +343,7 @@ Huangfu Q, Hall JAJ (2018) Parallelizing the dual revised simplex method.
 
 \bibitem[{Irmai et~al.(2024)Irmai, Naumann, and Andres}]{irmai2024chorded}
 Irmai J, Naumann LF, Andres B (2024) Chorded cycle facets of the clique
-  partitioning polytope. arXiv preprint arXiv:2411.03407,
+  partitioning polytope.
   {\href{https://arxiv.org/abs/2411.03407}{{arXiv:2411.03407}}}
 
 \bibitem[{Karypis and Kumar(1998)}]{KarypisK98}
@@ -450,7 +441,8 @@ Miyauchi A, Sukegawa N (2015) Redundant constraints in the standard formulation
   Sukegawa}]{miyauchi2018exact}
 Miyauchi A, Sonobe T, Sukegawa N (2018) Exact clustering via integer
   programming and maximum satisfiability. In: Proceedings of the AAAI
-  Conference on Artificial Intelligence, \doi{10.1609/aaai.v32i1.11519}
+  Conference on Artificial Intelligence, Vol.~32, No.~1,
+  \doi{10.1609/aaai.v32i1.11519}
 
 \bibitem[{de~Moura and Ullrich(2021)}]{deMouraU21lean4}
 de~Moura L, Ullrich S (2021) The {Lean} 4 theorem prover and programming

@@ -1,0 +1,63 @@
+\section{Checker review and running times}\label{app:review}
+
+\runinhead{Review history of the checker.}  An earlier version of the checker converted
+the multipliers to 64-bit integers before checking their range, so a
+certificate with a multiplier above $2^{33}$ would have wrapped around to a
+negative value and been accepted with a wrong bound.  This was found in
+review and fixed; the largest multiplier in any archived certificate is \numMaxY{}.
+A second review found that the enumeration summed the coefficients of a row
+in 64-bit integers without a bound on the row, so a row that repeats one pair
+thousands of times with coefficients near $2^{51}$ wrapped around and was
+accepted as valid; step~4 now rejects such rows (the largest sum of absolute
+coefficients of a row in any archived certificate is \numMaxRowAbs{}).  A third
+review found that the checker did not compare the lengths of the arrays, so
+a certificate whose coefficient array was shorter than its pair arrays was
+not rejected, and that it accepted complex coefficients; step~2 now rejects
+both, and non-finite values explicitly.  All three cases are regression
+tests, and all archived certificates were re-checked with the final version
+(Section~\ref{sec:exp-time}).
+
+\subsection{Running times and budgets}\label{app:times}
+
+The budgets are not hard limits (Appendix~\ref{sec:gap}, paragraph Budget).
+Of the \numOverPaceRuns{} CertiFlip runs on the PACE exact track with
+$T=\SI{60}{s}$, \numOverPaceCount{} took more than $1.01\,T$; the median
+wall-clock time was \numOverPaceMedian{}\,s and the maximum
+\numOverPaceMax{}\,s.  Of the \numOverSnapRuns{} runs on SNAP graphs with
+$T=\SI{600}{s}$, \numOverSnapCount{} took more than $1.01\,T$ (median
+\numOverSnapMedian{}\,s, maximum \numOverSnapMax{}\,s).  Of these,
+\numOverPaceLarge{} PACE runs and \numOverSnapLarge{} SNAP runs exceeded
+$1.2\,T$.  The bound phase of CertiFlip targets half of the remaining budget
+but does not interrupt a block LP.  On the PACE exact track it took a median
+of \numLbPaceMedian{}\,s and more than \SI{30}{s} on \numLbPaceOver{} of the
+\numLbPaceRuns{} runs (maximum \numLbPaceMax{}\,s); on the SNAP graphs a
+median of \numLbSnapMedian{}\,s and more than \SI{300}{s} on \numLbSnapOver{}
+of \numLbSnapRuns{} runs (maximum \numLbSnapMax{}\,s, on
+\texttt{email-Enron}).  The LP-rounding start (line~7 of
+Algorithm~\ref{alg:certiflip}) was executed on \numLpSeedPace{} of the PACE
+runs and improved the clustering on \numLpSeedPaceImproved{} of them, as a
+heuristic seed (the factor of Theorem~\ref{thm:certiflip}(c) assumes an exact
+LP solution and is not claimed for these runs); it was never executed on the
+SNAP graphs.  The large overruns come from steps that
+are not interrupted: single block LPs on \texttt{email-Enron}, and on the three
+PACE instances with 620 vertices and $9\cdot10^4$ to $2\cdot10^5$ edges the
+bound phase and, on two of them, the LP-rounding start with the local search
+after it (up to \SI{277}{s} on \texttt{exact199}).  The star local search
+checks its time limit between stars and took a median of
+\numSlsTimeMedian{}\,s (at most \numSlsTimeMax{}\,s) on the SNAP graphs and
+\numPaceSlsTimeMedian{}\,s (at most \numPaceSlsTimeMax{}\,s) on the PACE
+exact track, including its certificate.  The ruin-and-recreate packing
+fixes its number of iterations in advance from a measured rate; on the SNAP
+graphs (nominal \SI{600}{s}) it took \numPackTimeLo{} to \numPackTimeHi{}\,s,
+and on the PACE exact track (nominal \SI{60}{s}) a median of
+\numPackPaceMedian{}\,s, more than \SI{60}{s} on \numPackPaceOver{} of
+\numPackPaceRuns{} runs and at most \numPackPaceMax{}\,s.  The long packing
+followed by block LPs (nominal \SI{1200}{s}) took a median of
+\numPlpTimeMedian{}\,s and more than \SI{1260}{s} on \numPlpTimeOver{} graphs
+(at most \numPlpTimeMax{}\,s).  All times are in
+the archived result files.  The
+comparisons of different bound procedures in Sections~\ref{sec:exp-bounds}
+and~\ref{sec:exp-cert} are therefore at comparable, not equal, running
+times, except for the controls of the star local search, which compare it
+under the same stopping rule or the same nominal budget, with measured times reported; the head-to-head comparison
+of Appendix~\ref{sec:exp-h2h} is at equal elapsed time by construction.

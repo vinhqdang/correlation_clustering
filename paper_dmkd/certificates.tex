@@ -95,29 +95,14 @@ that case.  What remains to be trusted is therefore the checker's reader, the
 enumeration and the star formula of step~5, the integer evaluation, and the
 Python, NumPy and Numba (LLVM) runtime; running the checker with
 \texttt{NUMBA\_DISABLE\_JIT=1} removes the compiled kernels from this list
-at the price of speed (Section~\ref{sec:exp-time}).  Every archived certificate records the edge
+at the price of speed (Appendix~\ref{app:times}).  Every archived certificate records the edge
 hash computed by the solver's loader, so the acceptance of all of them shows
 that the two readers agree on every instance we use.  The tests of the
 repository check the star formula against the enumeration on random star
 rows with at most nine vertices, the integer cost of a clustering against the
 solver's, and the rejection of certificates with a perturbed right-hand side,
 a negative or out-of-range multiplier, a pair outside $P$, a missing instance
-hash or a different instance.  An earlier version of the checker converted
-the multipliers to 64-bit integers before checking their range, so a
-certificate with a multiplier above $2^{33}$ would have wrapped around to a
-negative value and been accepted with a wrong bound.  This was found in
-review and fixed; the largest multiplier in any archived certificate is \numMaxY{}.
-A second review found that the enumeration summed the coefficients of a row
-in 64-bit integers without a bound on the row, so a row that repeats one pair
-thousands of times with coefficients near $2^{51}$ wrapped around and was
-accepted as valid; step~4 now rejects such rows (the largest sum of absolute
-coefficients of a row in any archived certificate is \numMaxRowAbs{}).  A third
-review found that the checker did not compare the lengths of the arrays, so
-a certificate whose coefficient array was shorter than its pair arrays was
-not rejected, and that it accepted complex coefficients; step~2 now rejects
-both, and non-finite values explicitly.  All three cases are regression
-tests, and all archived certificates were re-checked with the final version
-(Section~\ref{sec:exp-time}).
+hash or a different instance.  Review of the checker found three bugs in earlier versions: an overflow of multipliers, an overflow of row coefficient sums, and missing length checks on the arrays.  All three were fixed and are now regression tests; the history is in Appendix~\ref{app:review}.
 
 \runinhead{Relation to proof formats.}  VIPR~\citep{CheungGS17vipr} certifies
 a mixed-integer program by a derivation: cutting planes and branching

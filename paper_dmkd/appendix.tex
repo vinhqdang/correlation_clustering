@@ -1,3 +1,7 @@
+\input{app_proofs}
+
+\input{gap}
+
 \section{Validity of star rows}\label{app:star}
 
 The checker accepts a row on more than nine vertices only if it is a star row
@@ -13,6 +17,7 @@ In the second case, $|K|-e_R(K)$ is at most the number of connected components
 of $(K,R)$, since a component with $s$ vertices has at least $s-1$ edges, and
 hence at most the independence number of $(T,R)$.
 \end{proof}
+
 
 \section{Formal development}\label{app:lean}
 
@@ -76,6 +81,9 @@ clusterings on contracted instances, and the tracked cost against a full
 recomputation at the end of annealing runs with many moves, swaps and
 rollbacks.  These tests check final states, not every step.
 
+
+\input{app_review}
+
 \section{The ruin-and-recreate packing and the block LPs}\label{app:eqtime}
 
 This appendix reports the runs that separated the effect of the packing from that of the block LPs before the star local search was available; they use the ruin-and-recreate packing of Section~\ref{sec:dual} (columns R\&R and R\&R+LP of Table~\ref{tab:snap-bounds}).
@@ -134,7 +142,6 @@ runs.  Upper block: development graphs; lower block: held-out graphs.}
 \begin{adjustbox}{max width=\textwidth}\input{tables/snap_eqtime}\end{adjustbox}
 \end{table}
 
-\input{app_primal}
 
 \section{Development log}\label{app:devlog}
 
@@ -230,3 +237,5 @@ certificates were re-checked with the fixed version.  PXMem and the
 head-to-head comparison were moved to Appendix~\ref{sec:primal} without
 changes to their results.
 \end{itemize}
+
+\input{app_primal}

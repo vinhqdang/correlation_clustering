@@ -50,8 +50,7 @@ likely for lack of memory; n.r.: not run.}
 
 \runinhead{Certified gaps.}  Every one of the \numSnapTotal{} graphs now has
 a checked lower bound (Table~\ref{tab:snap-bounds}).  On the \numSnapGapN{}
-graphs with an archived clustering, the largest checked bound certifies it
-within \numSnapGapLo{} to \numSnapGapHi{} (median \numSnapGapMedian{}); on
+graphs with an archived clustering, the largest checked bound certifies that it exceeds the optimum by at most \numSnapGapLo{} to \numSnapGapHi{} (median \numSnapGapMedian{}); on
 the other \numSnapNoArch{} (\numSnapNoArchList{}) only gap$^*$, against the
 best value of any run, is available.  The triangle packings, the lower
 bounds used at this scale so far, leave gaps of \numBaseGapLo{} to
@@ -66,6 +65,39 @@ $10^4$ links, and on the held-out voting, citation and e-mail graphs
 \texttt{wiki-Vote}, \texttt{cit-HepPh} and \texttt{email-EuAll}; the column
 gap$^*$ shows that no solver we ran closes them from above, so we cannot
 tell how they divide between the two bounds.
+
+\begin{table}[!tbp]
+\centering
+\caption{Gap of the costs reported by several solvers on the 11 development
+graphs with an archived clustering, in percent: $(c-\LB)/\LB$, where $\LB$ is
+the best checked bound of Table~\ref{tab:snap-bounds} and $c$ is the lowest
+cost of the solver over its archived seeds (three seeds, one for KaPoCE and
+CertiFlip; the best archived clustering of Table~\ref{tab:snap-bounds} is
+shown for comparison).  The costs are those reported by the benchmark runs,
+computed from each solver's own labels; the clusterings of these solvers are
+not archived, so these gaps are not certified.  MatchFlipPivot is not shown:
+its reported costs are about twice those of Pivot on these graphs, which we
+have not explained.  The CSV \texttt{results/dmkd\_solver\_gaps.csv} gives the
+values per graph and also lists insertion search.}
+\label{tab:solver-gaps}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lrrrr}
+\toprule
+solver & min & median & max & graphs, gap $\le1\%$ \\
+\midrule
+best archived clustering (UB) & 0.22 & 1.05 & 4.07 & 5 \\
+CertiFlip & 0.23 & 1.05 & 4.07 & 5 \\
+KaPoCE (heuristic) & 0.20 & 0.95 & 3.89 & 6 \\
+iterated flipping & 0.41 & 1.05 & 4.07 & 5 \\
+Leiden (constant Potts model, resolution $1/2$) & 0.88 & 2.94 & 5.01 & 1 \\
+Louvain-type local search & 1.03 & 2.92 & 5.37 & 0 \\
+vertex-move local search & 1.12 & 3.34 & 6.02 & 0 \\
+Pivot (one run per seed) & 25.86 & 51.50 & 92.89 & 0 \\
+Pivot (best of 50 runs per seed) & 20.54 & 40.76 & 54.90 & 0 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
 
 \runinhead{The star local search.}  With seed~0 and \SI{600}{s}, the star
 local search, alone or followed by block LPs, gives a larger bound than all of
@@ -119,10 +151,9 @@ for the time: against the star local search run for the whole \SI{1200}{s}
 SLS+LP is larger on only \numEqLpWins{} of the \numEqLpN{} graphs
 (\numEqLpWinList{}) and smaller on \numEqLpLoses{}; the difference has a
 median of \numEqLpMedian{} and ranges from \numEqLpMin{}
-(\numEqLpMinGraph{}) to \numEqLpMax{} (\numEqLpMaxGraph{}).  On the social,
-collaboration, citation and web graphs the time is better spent on the
-packing; the block LPs pay only where short cycles, not stars, carry the
-bound.  With the
+(\numEqLpMinGraph{}) to \numEqLpMax{} (\numEqLpMaxGraph{}).  On the other
+\numEqLpLoses{} graphs the time is better spent on the packing; the two
+graphs listed above are the only ones on which the block LPs pay.  With the
 ruin-and-recreate packing as the start the block LPs had added a median of
 \numPlpGainMedian{} (column R\&R+LP), because that packing leaves more room;
 the comparison of the two uses of that budget with the ruin-and-recreate
