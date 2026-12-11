@@ -1,0 +1,110 @@
+%Springer Nature journal article template (sn-jnl), author-year references (sn-basic option)
+\documentclass[pdflatex,sn-basic]{sn-jnl}
+
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage{xcolor}
+\usepackage{textcomp}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{adjustbox}
+\usepackage{longtable}
+\usepackage{algorithm}
+\usepackage{algorithmicx}
+\usepackage{algpseudocode}
+\usepackage{siunitx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{pxblue}{HTML}{2A78D6}
+\definecolor{pxorange}{HTML}{EB6834}
+\definecolor{pxaqua}{HTML}{1BAF7A}
+\sisetup{group-separator={,},group-minimum-digits=4}
+\usepackage[title]{appendix}
+
+% The class wraps tables in threeparttable, which conflicts with adjustbox; the
+% tables here have no table notes, so the same table font is used without it.
+\renewenvironment{table}[1][]{\begin{tableorg}[#1]\begin{center}\tablebodyfont}{\end{center}\end{tableorg}}
+
+\emergencystretch=2em
+\raggedbottom
+\vbadness=10000 % underfull-vbox reports come from the class output routine
+
+% Theorem-like environments: one shared counter, numbered within sections
+\theoremstyle{thmstyleone}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{thmstylethree}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+% run-in heading below the third heading level (not a sectioning command)
+\newcommand{\runinhead}[1]{\par\smallskip\noindent\textit{#1}\ }
+
+\newcommand{\OPT}{\mathrm{OPT}}
+\newcommand{\cost}{\mathrm{cost}}
+\newcommand{\LB}{\mathrm{LB}}
+\newcommand{\Ep}{E^{+}}
+\newcommand{\Nt}{N_{2}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\pending}{\textbf{[pending]}}
+\input{numbers}
+
+\begin{document}
+
+\title[Certified lower bounds for correlation clustering]{How far from optimal are correlation clusterings of large networks? Certified lower bounds at scale}
+
+\author*[1]{\fnm{Quang-Vinh} \sur{Dang}}\email{vinh.dq4@buv.edu.vn}
+
+\affil*[1]{\orgname{British University Vietnam}, \orgaddress{\city{Hung Yen}, \country{Vietnam}}; ORCID: \href{https://orcid.org/0000-0002-3877-8024}{0000-0002-3877-8024}}
+
+\abstract{\input{abstract}}
+
+\keywords{correlation clustering, cluster editing, lower bounds, certificates, large networks, community detection}
+
+\pacs[MSC Classification]{90C27,90C05,90C57,05C85,68W25}
+
+\maketitle
+
+\input{intro}
+\input{prelim}
+\input{bounds}
+\input{certificates}
+\input{gap}
+\input{experiments}
+\input{conclusion}
+
+\backmatter
+
+\section*{Statements and Declarations}
+
+\subsection*{Funding}
+No funding was received for conducting this study.
+
+\subsection*{Competing interests}
+The author has no relevant financial or non-financial interests to disclose.
+
+\subsection*{Data availability}
+The SNAP~\citep{LeskovecK14snap} and PACE~2021~\citep{KellerhalsKNZ21pace} instances used in this study are public. The results, the archived certificates and the instance lists are available at \url{https://github.com/vinhqdang/correlation_clustering}.
+
+\subsection*{Code availability}
+The code for the solvers, the checker and the experiments is available at \url{https://github.com/vinhqdang/correlation_clustering}.
+
+\subsection*{Author contributions}
+The paper has a single author, who carried out all the work.
+
+% AI-use statement: to be written by the author
+
+\begin{appendices}
+\input{appendix}
+\end{appendices}
+
+\bibliography{refs}
+
+\end{document}

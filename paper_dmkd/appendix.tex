@@ -1,0 +1,232 @@
+\section{Validity of star rows}\label{app:star}
+
+The checker accepts a row on more than nine vertices only if it is a star row
+(Section~\ref{sec:cert}, step~5).  Its bound on the minimum over
+far-separating clusterings is derived as follows.
+
+\begin{proof}
+Let $K\subseteq T$ be the set of leaves in the cluster of $v$ and let $e_R(K)$
+be the number of pairs of $R$ inside $K$.  The left-hand side is then at least
+$|T|-|R|-(|K|-e_R(K))$.  In the first case of step~5 ($R$ contains every
+non-far pair inside $T$), $K$ is a clique of $R$ and $|K|-\binom{|K|}2\le1$.
+In the second case, $|K|-e_R(K)$ is at most the number of connected components
+of $(K,R)$, since a component with $s$ vertices has at least $s-1$ edges, and
+hence at most the independence number of $(T,R)$.
+\end{proof}
+
+\section{Formal development}\label{app:lean}
+
+The correctness of the solvers rests on short combinatorial arguments and on
+exact formulas that the implementation evaluates millions of times per
+second.  An error in a sign or a boundary case would not crash the code; it
+would silently produce worse or invalid results.  We formalised part of the
+mathematics in Lean~4~\citep{deMouraU21lean4} with
+Mathlib~\citep{mathlib2020}.  The development (\texttt{lean/CCProofs}, about
+1{,}800 lines in fourteen files) is checked by the Lean kernel without
+\texttt{sorry} and depends only on the axioms \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.  Table~\ref{tab:lean} lists
+what it covers.  It does \emph{not} cover Theorem~\ref{thm:sparse}, the block
+step and the convergence statement of Theorem~\ref{thm:anytime}(b,c), the gap
+decomposition (Theorem~\ref{thm:gap}) or its local corollary, the $2.06$ part
+of Theorem~\ref{thm:certiflip}, or any code.  The Pivot guarantee enters as a
+hypothesis.
+
+The formal model is that of Section~\ref{sec:prelim}: a finite vertex set, a
+simple graph $G^+$ and a labelling $c:V\to\alpha$ into a type with decidable
+equality.  The cost is summed over ordered pairs, so every count appears
+multiplied by two (\texttt{cost\_eq\_two\_mul\_card} relates it to the
+unordered count).  The weighted instance has integer node sizes and symmetric
+weights, as in~\eqref{eq:wcost}.
+
+\begin{table}[!tbp]
+\centering
+\caption{Coverage of the formal development (Lean~4, Mathlib).  ``Full'': the statement of the
+paper is proved as stated (up to the ordered-pair convention); ``partial'':
+the part named is proved; ``reduction'': proved from the cited guarantee
+taken as a hypothesis; ``--'': not formalised.}\label{tab:lean}
+\small
+\begin{tabular}{p{0.30\linewidth}p{0.12\linewidth}p{0.46\linewidth}}
+\toprule
+result & coverage & Lean theorems \\
+\midrule
+Lemma~\ref{lem:half} & partial & far pairs are separated by every optimal clustering: \texttt{optimal\_separates\_far}, \texttt{sepFar\_of\_optimal} \\
+Theorem~\ref{thm:sparse} & -- & \\
+Proposition~\ref{prop:subgraph}(i) & full & \texttt{star\_row\_valid} (star rows in $x$-form, far-separating clusterings) \\
+Proposition~\ref{prop:subgraph}(ii) & partial & bad triangles and induced stars: \texttt{bad\_triangle\_costIn}, \texttt{star\_bound}; packings: \texttt{packing\_bound} \\
+rows \eqref{eq:t1}--\eqref{eq:t2} & full & \texttt{sep\_triangle}, \texttt{sep\_far\_triangle} \\
+Theorem~\ref{thm:anytime}(a) & full & \texttt{far\_dual\_bound}, \texttt{far\_dual\_le\_opt} (bound on $P$ for rows valid for far-separating clusterings, $\le$ the cost of every clustering); \texttt{cost\_eq\_supp} \\
+Theorem~\ref{thm:anytime}(b,c), Theorem~\ref{thm:gap}, Corollary~\ref{cor:local} & -- & \\
+Theorem~\ref{thm:certiflip} & (a) reduction, (b) full, (c) -- & (a) as Theorem~\ref{thm:pxmem}; (b) is Theorem~\ref{thm:anytime}(a) \\
+Proposition~\ref{prop:checker} & partial & the inequality evaluated by the checker, given valid rows: \texttt{far\_dual\_bound}, \texttt{far\_dual\_le\_opt}; the validity procedures (enumeration, star closed forms), the reader, the translation from ordered to unordered pairs and the rounding up are not formalised \\
+Lemma~\ref{lem:twins} & full & \texttt{twins\_split\_improvable}, \texttt{optimal\_keeps\_twins} \\
+Pivot keeps twins together & partial & one round: \texttt{pivot\_round\_twins} \\
+contraction~\eqref{eq:wcost} & partial & cost identity: \texttt{cost\_contract} \\
+move and swap formulas~\eqref{eq:move} & full & \texttt{cost\_move}, \texttt{costW\_move}, \texttt{costW\_swap}, \texttt{cost\_update} \\
+Theorem~\ref{thm:px} & full & any pairwise-additive cost: \texttt{crossoverP\_le}; unweighted: \texttt{crossover\_le}; weighted: \texttt{crossoverW\_le}; relabelling: \texttt{cost\_comp\_injective}, \texttt{costW\_comp\_injective} \\
+Theorem~\ref{thm:pxmem} & reduction & \texttt{reach\_le}, \texttt{output\_le}, \texttt{search\_guarantee}: non-worsening replacements keep a member no worse than the seed; the Pivot guarantee~\citep{AilonCN08} is a hypothesis \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The formal statements connect to the code in two places.  The bounds we
+report are values of the expression that \texttt{far\_dual\_bound} bounds,
+evaluated by the checker of Section~\ref{sec:cert}.  The move, swap and
+contraction formulas are tested against recomputation: exact costs of random
+clusterings on contracted instances, and the tracked cost against a full
+recomputation at the end of annealing runs with many moves, swaps and
+rollbacks.  These tests check final states, not every step.
+
+\section{The ruin-and-recreate packing and the block LPs}\label{app:eqtime}
+
+This appendix reports the runs that separated the effect of the packing from that of the block LPs before the star local search was available; they use the ruin-and-recreate packing of Section~\ref{sec:dual} (columns R\&R and R\&R+LP of Table~\ref{tab:snap-bounds}).
+
+\runinhead{A long packing, then block LPs.}  Running the ruin-and-recreate packing first with
+the iterations of the separate packing run (nominally half of a
+\SI{1200}{s} budget; it took a median of \numPlpPackTimeMedian{}\,s) and the
+block LPs from it for the other half (in total a median of
+\numPlpTimeMedian{}\,s, at most \numPlpTimeMax{}\,s; column R\&R+LP) separates
+the two effects.  The block LPs raised the bound above
+the packing they started from on all \numPlpGainPos{} of the \numPlpN{} graphs,
+by a median of \numPlpGainMedian{} and by up to \numPlpGainMax{} on
+\numPlpGainMaxGraph{}, and the combined procedure gives the largest checked
+bound on \numPlpBetter{} of the \numPlpN{} graphs, \numPlpSmallWins{} of them by less than
+0.2\%.  This is one seed against the best of three CertiFlip seeds, and the
+procedure ran longer: a median of \numPlpTimeMedian{}\,s against
+\numCfLbTimeMedian{}\,s for the bound phase of CertiFlip.  On the other
+\numPlpBelow{} it is below the best of the other runs by at most
+\numPlpBelowMax{}: on \texttt{ca-GrQc} and \texttt{email-Eu-core} below
+CertiFlip by 2 and 6, and on \texttt{com-DBLP}, \texttt{p2p-Gnutella31} and
+\texttt{amazon0302} below the separate packing run, because its own packing
+phase ended lower: the local search is deterministic for a seed, but its
+number of iterations is set from a rate measured at the start of each run,
+and the two runs differ in it (the counts are not logged).  With a
+strong packing as the start, the block LPs therefore add to the bound on
+every graph; on the large sparse graphs what the CertiFlip bound lacks is
+time for the packing, not the LP part.
+
+\runinhead{The packing with the same budget.}  Whether the LP phase is worth
+its time is a different question: the other half of the budget could also go
+to the packing.  We therefore ran the packing alone with the whole
+\SI{1200}{s} budget (seed~0, Table~\ref{tab:snap-eqtime}).  Its iteration
+count is fixed from the measured rate as before, and the run took a median
+of \numEqTimeMedian{}\,s, at most \numEqTimeMax{}\,s, so the budgets are
+equal only nominally, in favour of the packing when it overruns and of the
+block LPs otherwise.  The combination gives the larger bound on
+\numEqPlpBetter{} of the \numEqN{} graphs, by up to \numEqPlpBetterMax{},
+among them five of the six graphs with $m/n>9$ and \texttt{roadNet-PA}; the longer packing is larger on
+\numEqPackBetter{} (\numEqPackBetterList{}), by up to \numEqPackBetterMax{},
+and on all of them it is the largest checked bound of our runs (marked
+$^\S$ in Table~\ref{tab:snap-bounds}).  Neither use of the time dominates,
+and the split between the two phases remains a tuning choice that we did not
+optimise; the certified gaps of Table~\ref{tab:snap-bounds} use the larger of
+the two.
+
+\begin{table}[!tbp]
+\centering
+\caption{The ruin-and-recreate packing followed by block LPs against that packing alone with the
+same nominal budget of \SI{1200}{s}, one run each (seed~0), on the SNAP
+graphs with a support.  $m/n$: average degree divided by two; $t$: measured
+running time; difference: of the packing alone relative to pack.+LP;
+largest checked: the packing alone gives the largest checked bound of our
+runs.  Upper block: development graphs; lower block: held-out graphs.}
+\label{tab:snap-eqtime}
+\footnotesize
+\begin{adjustbox}{max width=\textwidth}\input{tables/snap_eqtime}\end{adjustbox}
+\end{table}
+
+\input{app_primal}
+
+\section{Development log}\label{app:devlog}
+
+This appendix records which data informed which decision, so that the
+reader can judge which results are out of sample.
+
+\begin{itemize}
+\item \emph{Development data.}  The fifteen SNAP graphs of
+Table~\ref{tab:instances} marked ``dev'' and the 200 PACE~2021 exact-track
+instances.  All parameters of the bound (block size $2500$, $|H|\le8$ for local
+subgraph rows, ruin regions of about $12$ vertices, a target of half of the
+remaining budget for the bound), of the LNS ($|B|\le60$) and of PXMem (population $4$, regions of at
+most $30$ nodes, bandit settings, the degree bias of the region centres)
+were chosen by looking at runs on these instances.  Several PXMem components
+were added after inspecting where KaPoCE's solutions were better than ours on
+development graphs (Section~\ref{sec:primal}).
+\item \emph{Earlier comparisons.}  A head-to-head comparison with KaPoCE on
+the development graphs and on the PACE heuristic track was carried out before
+the held-out set was fixed.  Its raw results remain in the repository; it is
+not the basis of any claim in this paper, because the same graphs were used
+for tuning and because it measured the two solvers asymmetrically (KaPoCE's
+time included reading the input, PXMem's did not, and the order was fixed).
+\item \emph{Machines.}  Earlier runs of the PACE exact track on a 4-core
+workstation with four runs in parallel, also with checked certificates,
+proved optimality on 111 of the 173 solved instances.  All numbers in this
+paper are from the runs on the Colab machines described in
+Section~\ref{sec:exp-setup}, which give \numPaceOptOurs{}; we report the
+latter because the other bounds of Table~\ref{tab:pace-bounds} were computed
+on the same machines and because their certificates are the archived ones.
+\item \emph{Held-out data.}  The twelve SNAP graphs marked ``held-out'' in
+Table~\ref{tab:instances} and the analysis plan of
+Section~\ref{sec:exp-setup} were fixed and committed to the repository
+(\texttt{experiments/heldout.md}) before any bound was computed on them and
+before any run of the protocol.  The plan states that no earlier run of
+either solver on them existed; this is not correct.  Seven of the held-out
+graphs are PACE heuristic-track instances, and all 200 heuristic-track
+instances had been run once with both solvers in the earlier comparison
+above.  That comparison was made after the last change to the solver code
+(the code has not changed since), and it informed no parameter, but its
+results were known when the held-out set was chosen.  The ten
+heuristic-track instances that coincide with development graphs are
+reported separately; the other 190 were not used for tuning, but they are not
+held out in the strict sense.
+\item \emph{Gap-guided search.}  We did not evaluate the gap-guided choice of
+blocks and LNS neighbourhoods separately in the final experiments.  In the
+development runs (\texttt{results/ablation\_lb.csv}, five development graphs,
+4-core workstation, \SI{300}{s}), gap-guided blocks after the METIS sweeps
+changed the bound by $-0.004\%$ to $+0.03\%$; the same runs gave larger
+bounds with block LPs after a packing than with a packing alone on all five
+graphs.
+\item \emph{Headline bound.}  The decision to report the largest of the
+CertiFlip bound, the separate star-packing bound and the long packing
+followed by block LPs on the SNAP graphs was taken after the packing runs
+were complete, and the last procedure and the packing runs on the graphs
+above the support threshold were added after the second round of review;
+all three are valid, and all are reported per graph.  The result files of
+the long-packing runs record the commit of the code package they were
+started from, which predates the script mode that ran them; the solver
+code was not changed between the two.
+\item \emph{Star local search.}  The star local search was written after all
+other results in this paper were known, when a rerun of the lower-bound
+program of the branch-and-bound had shown that its root packing was far
+stronger than our ruin-and-recreate packing on the same rows.  It follows the
+heuristic of that program; the program's code was read to understand the
+heuristic, and none of it was copied (the solver is GPL-licensed, ours is
+BSD).  While testing it on nine PACE exact instances we found and fixed one
+error (trying and undoing a leaf extension invalidated the remaining
+candidates of that star), and before the final runs it was tried for 60 to
+\SI{120}{s} on nine SNAP graphs, seven of them held out (\texttt{facebook},
+\texttt{email-Eu-core}, \texttt{wiki-Vote}, \texttt{cit-HepPh},
+\texttt{amazon0302}, \texttt{roadNet-PA}, \texttt{loc-Gowalla}) and two
+development graphs (\texttt{ca-HepPh}, \texttt{com-DBLP}); nothing was changed
+after these trials.  Its parameters (at most five unimproved rounds per
+improving one, probability $0.8$ for the plateau move, 16 candidates per
+freed pair) are those of the branch-and-bound or were not tuned; the time
+limits, \SI{60}{s} on PACE and \SI{600}{s} on SNAP, are those of the CertiFlip
+runs.  All reported runs are from one version of its code, except the leaf
+cap on two graphs, which was added after their first runs had been killed.
+Its runs are therefore not out of sample in the sense of the held-out
+protocol, which was fixed for the head-to-head comparison.
+\item \emph{Controls after the third round of review.}  A review of the
+version built around the star local search pointed out that its advantage on
+the PACE exact track had not been separated from its longer running time; a
+reviewer reran it with the stopping rule of the branch-and-bound and found
+that the advantage disappears.  We then added the runs with that rule, the
+further seeds, the \SI{300}{s}, \SI{1200}{s} and \SI{3600}{s} runs and the
+logging of the trajectory, all with the code of the earlier runs (the
+trajectory was already written to the error stream and is now kept; the
+stopping rule was already an option), and rewrote the claims accordingly.
+The same review found the unguarded 64-bit sum in the row check of the
+checker (Section~\ref{sec:cert}); it was fixed before these runs, and all
+certificates were re-checked with the fixed version.  PXMem and the
+head-to-head comparison were moved to Appendix~\ref{sec:primal} without
+changes to their results.
+\end{itemize}

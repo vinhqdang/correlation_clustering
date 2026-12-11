@@ -1,0 +1,617 @@
+\begin{thebibliography}{102}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{{#1}}
+\providecommand{\urlprefix}{URL }
+\providecommand{\doi}[1]{\url{https://doi.org/#1}}
+\providecommand{\eprint}[2][]{\url{#2}}
+ \bibcommenthead
+
+\bibitem[{Abbas and Swoboda(2022)}]{AbbasS22rama}
+Abbas A, Swoboda P (2022) {RAMA}: A rapid multicut algorithm on {GPU}. In:
+  IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR 2022),
+  pp 8183--8192, \doi{10.1109/CVPR52688.2022.00802},
+  {\href{https://arxiv.org/abs/2109.01838}{{arXiv:2109.01838}}}
+
+\bibitem[{Abbas and Swoboda(2023)}]{abbas2023clusterfug}
+Abbas A, Swoboda P (2023) {ClusterFuG}: Clustering fully connected graphs by
+  multicut. In: Proceedings of the 40th International Conference on Machine
+  Learning (ICML), pp 19--30,
+  {\href{https://arxiv.org/abs/2301.12159}{{arXiv:2301.12159}}}
+
+\bibitem[{Ailon et~al.(2008)Ailon, Charikar, and Newman}]{AilonCN08}
+Ailon N, Charikar M, Newman A (2008) Aggregating inconsistent information:
+  Ranking and clustering. Journal of the ACM 55(5):1--27.
+  \doi{10.1145/1411509.1411513}, article~23. Conference version: STOC 2005, pp.
+  684--693, doi:10.1145/1060590.1060692
+
+\bibitem[{Applegate et~al.(2001)Applegate, Bixby, Chv{\'a}tal, and
+  Cook}]{ApplegateBCC01localcuts}
+Applegate D, Bixby R, Chv{\'a}tal V, et~al (2001) {TSP} cuts which do not
+  conform to the template paradigm. In: J{\"u}nger M, Naddef D (eds)
+  Computational Combinatorial Optimization: Optimal or Provably Near-Optimal
+  Solutions, LNCS, vol 2241. Springer, Berlin, Heidelberg, p 261--303,
+  \doi{10.1007/3-540-45586-8_7}
+
+\bibitem[{Applegate et~al.(2021)Applegate, D{\'\i}az, Hinder, Lu, Lubin,
+  O'Donoghue, and Schudy}]{ApplegateDHLLOS21pdlp}
+Applegate D, D{\'\i}az M, Hinder O, et~al (2021) Practical large-scale linear
+  programming using primal-dual hybrid gradient. In: Advances in Neural
+  Information Processing Systems 34 (NeurIPS 2021), arXiv:2106.04756
+
+\bibitem[{Bansal et~al.(2004)Bansal, Blum, and Chawla}]{BansalBC04}
+Bansal N, Blum A, Chawla S (2004) Correlation clustering. Machine Learning
+  56(1-3):89--113. \doi{10.1023/B:MACH.0000033116.57574.95}, conference
+  version: FOCS 2002, pp. 238--247, doi:10.1109/SFCS.2002.1181947
+
+\bibitem[{Bastos et~al.(2016)Bastos, Ochi, Protti, Subramanian, Martins, and
+  Pinheiro}]{BastosOPSMP16}
+Bastos L, Ochi LS, Protti F, et~al (2016) Efficient algorithms for cluster
+  editing. Journal of Combinatorial Optimization 31(1):347--371.
+  \doi{10.1007/s10878-014-9756-7}
+
+\bibitem[{Behnezhad et~al.(2022)Behnezhad, Charikar, Ma, and
+  Tan}]{behnezhad2022almost3}
+Behnezhad S, Charikar M, Ma W, et~al (2022) Almost 3-approximate correlation
+  clustering in constant rounds. In: IEEE 63rd Annual Symposium on Foundations
+  of Computer Science (FOCS), pp 720--731, \doi{10.1109/FOCS54457.2022.00074},
+  {\href{https://arxiv.org/abs/2205.03710}{{arXiv:2205.03710}}}
+
+\bibitem[{Behnezhad et~al.(2023)Behnezhad, Charikar, Ma, and
+  Tan}]{behnezhad2023singlepass}
+Behnezhad S, Charikar M, Ma W, et~al (2023) Single-pass streaming algorithms
+  for correlation clustering. In: Proceedings of the 2023 Annual ACM-SIAM
+  Symposium on Discrete Algorithms (SODA), pp 819--849,
+  \doi{10.1137/1.9781611977554.ch33}
+
+\bibitem[{Beier et~al.(2015)Beier, Hamprecht, and Kappes}]{BeierHK15fusion}
+Beier T, Hamprecht FA, Kappes JH (2015) Fusion moves for correlation
+  clustering. In: Proceedings of the IEEE Conference on Computer Vision and
+  Pattern Recognition (CVPR). IEEE, Piscataway, NJ, pp 3507--3516,
+  \doi{10.1109/CVPR.2015.7298973}
+
+\bibitem[{Belyi et~al.(2023)Belyi, Sobolevsky, Kurbatski, and
+  Ratti}]{belyi2023subnetwork}
+Belyi A, Sobolevsky S, Kurbatski A, et~al (2023) Subnetwork constraints for
+  tighter upper bounds and exact solution of the clique partitioning problem.
+  Mathematical Methods of Operations Research 98(2):269--297.
+  \doi{10.1007/s00186-023-00835-y},
+  {\href{https://arxiv.org/abs/2110.05627}{{arXiv:2110.05627}}}
+
+\bibitem[{Berg and J{\"a}rvisalo(2017)}]{BergJ17maxsat}
+Berg J, J{\"a}rvisalo M (2017) Cost-optimal constrained correlation clustering
+  via weighted partial {Maximum Satisfiability}. Artificial Intelligence
+  244:110--142. \doi{10.1016/j.artint.2015.07.001}
+
+\bibitem[{van Bevern et~al.(2018)van Bevern, Froese, and
+  Komusiewicz}]{vanBevernFK18}
+van Bevern R, Froese V, Komusiewicz C (2018) Parameterizing edge modification
+  problems above lower bounds. Theory of Computing Systems 62(3):739--770.
+  \doi{10.1007/s00224-016-9746-5}
+
+\bibitem[{Biedermann et~al.(2018)Biedermann, Henzinger, Schulz, and
+  Schuster}]{BiedermannHSS18memetic}
+Biedermann S, Henzinger M, Schulz C, et~al (2018) Memetic graph clustering. In:
+  17th International Symposium on Experimental Algorithms (SEA 2018), LIPIcs,
+  vol 103. Schloss Dagstuhl -- Leibniz-Zentrum f{\"u}r Informatik, Dagstuhl,
+  Germany, pp 1--15, \doi{10.4230/LIPIcs.SEA.2018.3}, article~3
+
+\bibitem[{Bl{\"a}sius et~al.(2021{\natexlab{a}})Bl{\"a}sius, Fischbeck,
+  Gottesb{\"u}ren, Hamann, Heuer, Spinner, Weyand, and
+  Wilhelm}]{BlasiusEtAl21kapoceHeur}
+Bl{\"a}sius T, Fischbeck P, Gottesb{\"u}ren L, et~al (2021{\natexlab{a}})
+  {PACE} solver description: {KaPoCE}: A heuristic cluster editing algorithm.
+  In: 16th International Symposium on Parameterized and Exact Computation (IPEC
+  2021), pp 1--4, \doi{10.4230/LIPIcs.IPEC.2021.31}, article~31
+
+\bibitem[{Bl{\"a}sius et~al.(2021{\natexlab{b}})Bl{\"a}sius, Fischbeck,
+  Gottesb{\"u}ren, Hamann, Heuer, Spinner, Weyand, and
+  Wilhelm}]{BlasiusEtAl21kapoceExact}
+Bl{\"a}sius T, Fischbeck P, Gottesb{\"u}ren L, et~al (2021{\natexlab{b}})
+  {PACE} solver description: The {KaPoCE} exact cluster editing algorithm. In:
+  16th International Symposium on Parameterized and Exact Computation (IPEC
+  2021), pp 1--3, \doi{10.4230/LIPIcs.IPEC.2021.27}, article~27
+
+\bibitem[{Bl{\"a}sius et~al.(2022)Bl{\"a}sius, Fischbeck, Gottesb{\"u}ren,
+  Hamann, Heuer, Spinner, Weyand, and Wilhelm}]{BlasiusEtAl22sea}
+Bl{\"a}sius T, Fischbeck P, Gottesb{\"u}ren L, et~al (2022) A branch-and-bound
+  algorithm for cluster editing. In: 20th International Symposium on
+  Experimental Algorithms (SEA 2022), pp 1--19,
+  \doi{10.4230/LIPIcs.SEA.2022.13}, article~13
+
+\bibitem[{Blondel et~al.(2008)Blondel, Guillaume, Lambiotte, and
+  Lefebvre}]{BlondelGLL08}
+Blondel VD, Guillaume JL, Lambiotte R, et~al (2008) Fast unfolding of
+  communities in large networks. Journal of Statistical Mechanics: Theory and
+  Experiment 2008(10):P10008. \doi{10.1088/1742-5468/2008/10/P10008}
+
+\bibitem[{B{\"o}cker(2012)}]{Bocker12golden}
+B{\"o}cker S (2012) A golden ratio parameterized algorithm for cluster editing.
+  Journal of Discrete Algorithms 16:79--89. \doi{10.1016/j.jda.2012.04.005},
+  conference version: IWOCA 2011, doi:10.1007/978-3-642-25011-8\_7
+
+\bibitem[{B{\"o}cker and Baumbach(2013)}]{BockerB13}
+B{\"o}cker S, Baumbach J (2013) Cluster editing. In: The Nature of Computation.
+  Logic, Algorithms, Applications (CiE 2013), Lecture Notes in Computer
+  Science, vol 7921. Springer, pp 33--44, \doi{10.1007/978-3-642-39053-1_5}
+
+\bibitem[{B{\"o}cker et~al.(2009)B{\"o}cker, Briesemeister, Bui, and
+  Truss}]{BockerBBT09weighted}
+B{\"o}cker S, Briesemeister S, Bui QBA, et~al (2009) Going weighted:
+  Parameterized algorithms for cluster editing. Theoretical Computer Science
+  410(52):5467--5480. \doi{10.1016/j.tcs.2009.05.006}, conference version:
+  COCOA 2008, pp. 1--12, doi:10.1007/978-3-540-85097-7\_1
+
+\bibitem[{B{\"o}cker et~al.(2011)B{\"o}cker, Briesemeister, and
+  Klau}]{BockerBK11exact}
+B{\"o}cker S, Briesemeister S, Klau GW (2011) Exact algorithms for cluster
+  editing: Evaluation and experiments. Algorithmica 60(2):316--334.
+  \doi{10.1007/s00453-009-9339-7}
+
+\bibitem[{Brusco and K{\"o}hn(2009)}]{BruscoK09clique}
+Brusco MJ, K{\"o}hn HF (2009) Clustering qualitative data based on binary
+  equivalence relations: Neighborhood search heuristics for the clique
+  partitioning problem. Psychometrika 74(4):685--703.
+  \doi{10.1007/s11336-009-9126-z}
+
+\bibitem[{Cambus et~al.(2024)Cambus, Kuhn, Lindy, Pai, and
+  Uitto}]{cambus2024dynamicstreams}
+Cambus M, Kuhn F, Lindy E, et~al (2024) A $(3+\varepsilon)$-approximate
+  correlation clustering algorithm in dynamic streams. In: Proceedings of the
+  2024 Annual ACM-SIAM Symposium on Discrete Algorithms (SODA), pp 2861--2880,
+  \doi{10.1137/1.9781611977912.101},
+  {\href{https://arxiv.org/abs/2205.07593}{{arXiv:2205.07593}}}
+
+\bibitem[{Cao et~al.(2024)Cao, Cohen-Addad, Lee, Li, Newman, and
+  Vogl}]{CaoCLLNV24}
+Cao N, Cohen-Addad V, Lee E, et~al (2024) Understanding the cluster linear
+  program for correlation clustering. In: Proceedings of the 56th Annual ACM
+  Symposium on Theory of Computing (STOC), pp 1605--1616,
+  \doi{10.1145/3618260.3649749}, conference version claims 1.437; arXiv v3
+  (2025) reports a gap in that proof and proves 1.485,
+  {\href{https://arxiv.org/abs/2404.17509}{{arXiv:2404.17509}}}
+
+\bibitem[{Cao et~al.(2025)Cao, Cohen-Addad, Li, Lee, Lolck, Newman, Thorup,
+  Vogl, Yan, and Zhang}]{CaoCLLLNTVYZ25}
+Cao N, Cohen-Addad V, Li S, et~al (2025) Solving the correlation cluster {LP}
+  in sublinear time. In: Proceedings of the 57th Annual ACM Symposium on Theory
+  of Computing (STOC), pp 1154--1165, \doi{10.1145/3717823.3718181},
+  {\href{https://arxiv.org/abs/2503.20883}{{arXiv:2503.20883}}}
+
+\bibitem[{Cao and Chen(2012)}]{CaoC12kernel}
+Cao Y, Chen J (2012) Cluster editing: Kernelization based on edge cuts.
+  Algorithmica 64(1):152--169. \doi{10.1007/s00453-011-9595-1},
+  {\href{https://arxiv.org/abs/1008.4250}{{arXiv:1008.4250}}}
+
+\bibitem[{Charikar et~al.(2005)Charikar, Guruswami, and Wirth}]{CharikarGW05}
+Charikar M, Guruswami V, Wirth A (2005) Clustering with qualitative
+  information. Journal of Computer and System Sciences 71(3):360--383.
+  \doi{10.1016/j.jcss.2004.10.012}, conference version: FOCS 2003, pp.
+  524--533, doi:10.1109/SFCS.2003.1238225
+
+\bibitem[{Chawla et~al.(2015)Chawla, Makarychev, Schramm, and
+  Yaroslavtsev}]{ChawlaMSY15}
+Chawla S, Makarychev K, Schramm T, et~al (2015) Near optimal {LP} rounding
+  algorithm for correlation clustering on complete and complete k-partite
+  graphs. In: Proceedings of the 47th Annual ACM Symposium on Theory of
+  Computing (STOC), pp 219--228, \doi{10.1145/2746539.2746604},
+  {\href{https://arxiv.org/abs/1412.0681}{{arXiv:1412.0681}}}
+
+\bibitem[{Chen and Meng(2012)}]{ChenM12kernel}
+Chen J, Meng J (2012) A 2k kernel for the cluster editing problem. Journal of
+  Computer and System Sciences 78(1):211--220.
+  \doi{10.1016/j.jcss.2011.04.001}, conference version: COCOON 2010,
+  doi:10.1007/978-3-642-14031-0\_49
+
+\bibitem[{Cheung et~al.(2017)Cheung, Gleixner, and Steffy}]{CheungGS17vipr}
+Cheung KKH, Gleixner A, Steffy DE (2017) Verifying integer programming results.
+  In: Integer Programming and Combinatorial Optimization (IPCO 2017), Lecture
+  Notes in Computer Science, vol 10328. Springer, Cham, pp 148--160,
+  \doi{10.1007/978-3-319-59250-3_13}
+
+\bibitem[{Cohen-Addad et~al.(2021)Cohen-Addad, Lattanzi, Mitrovi{\'c},
+  Norouzi-Fard, Parotsidis, and Tarnawski}]{cohenaddad2021constant}
+Cohen-Addad V, Lattanzi S, Mitrovi{\'c} S, et~al (2021) Correlation clustering
+  in constant many parallel rounds. In: Proceedings of the 38th International
+  Conference on Machine Learning (ICML), pp 2069--2078,
+  {\href{https://arxiv.org/abs/2106.08448}{{arXiv:2106.08448}}}
+
+\bibitem[{Cohen-Addad et~al.(2022)Cohen-Addad, Lee, and
+  Newman}]{CohenAddadLN22}
+Cohen-Addad V, Lee E, Newman A (2022) Correlation clustering with
+  {Sherali-Adams}. In: 63rd IEEE Annual Symposium on Foundations of Computer
+  Science (FOCS), pp 651--661, \doi{10.1109/FOCS54457.2022.00068},
+  {\href{https://arxiv.org/abs/2207.10889}{{arXiv:2207.10889}}}
+
+\bibitem[{Cohen-Addad et~al.(2023)Cohen-Addad, Lee, Li, and
+  Newman}]{CohenAddadLLN23}
+Cohen-Addad V, Lee E, Li S, et~al (2023) Handling correlated rounding error via
+  preclustering: A 1.73-approximation for correlation clustering. In: 64th IEEE
+  Annual Symposium on Foundations of Computer Science (FOCS), pp 1082--1104,
+  \doi{10.1109/FOCS57990.2023.00065},
+  {\href{https://arxiv.org/abs/2309.17243}{{arXiv:2309.17243}}}
+
+\bibitem[{Cohen-Addad et~al.(2024{\natexlab{a}})Cohen-Addad, Lattanzi,
+  Maggiori, and Parotsidis}]{cohenaddad2024dynamic}
+Cohen-Addad V, Lattanzi S, Maggiori A, et~al (2024{\natexlab{a}}) Dynamic
+  correlation clustering in sublinear update time. In: Proceedings of the 41st
+  International Conference on Machine Learning (ICML), pp 9230--9274,
+  {\href{https://arxiv.org/abs/2406.09137}{{arXiv:2406.09137}}}
+
+\bibitem[{Cohen-Addad et~al.(2024{\natexlab{b}})Cohen-Addad, Lolck, Pilipczuk,
+  Thorup, Yan, and Zhang}]{CohenAddadLPTYZ24}
+Cohen-Addad V, Lolck DR, Pilipczuk M, et~al (2024{\natexlab{b}}) Combinatorial
+  correlation clustering. In: Proceedings of the 56th Annual ACM Symposium on
+  Theory of Computing (STOC), pp 1617--1628, \doi{10.1145/3618260.3649712},
+  {\href{https://arxiv.org/abs/2404.05433}{{arXiv:2404.05433}}}
+
+\bibitem[{Danna et~al.(2005)Danna, Rothberg, and {Le Pape}}]{DannaRL05rins}
+Danna E, Rothberg E, {Le Pape} C (2005) Exploring relaxation induced
+  neighborhoods to improve {MIP} solutions. Mathematical Programming
+  102(1):71--90. \doi{10.1007/s10107-004-0518-7}
+
+\bibitem[{Demaine et~al.(2006)Demaine, Emanuel, Fiat, and
+  Immorlica}]{DemaineEFI06}
+Demaine ED, Emanuel D, Fiat A, et~al (2006) Correlation clustering in general
+  weighted graphs. Theoretical Computer Science 361(2-3):172--187.
+  \doi{10.1016/j.tcs.2006.05.008}
+
+\bibitem[{Dolan and Mor{\'e}(2002)}]{DolanM02profiles}
+Dolan ED, Mor{\'e} JJ (2002) Benchmarking optimization software with
+  performance profiles. Mathematical Programming 91(2):201--213.
+  \doi{10.1007/s101070100263}
+
+\bibitem[{Elsner and Schudy(2009)}]{elsner2009bounding}
+Elsner M, Schudy W (2009) Bounding and comparing methods for correlation
+  clustering beyond {ILP}. In: Proceedings of the Workshop on Integer Linear
+  Programming for Natural Language Processing. Association for Computational
+  Linguistics, Stroudsburg, PA, pp 19--27, \doi{10.3115/1611638.1611641}
+
+\bibitem[{Falkenauer(1998)}]{Falkenauer98grouping}
+Falkenauer E (1998) Genetic Algorithms and Grouping Problems. John Wiley \&
+  Sons, Chichester, UK
+
+\bibitem[{Fischetti and Lodi(2003)}]{FischettiL03local}
+Fischetti M, Lodi A (2003) Local branching. Mathematical Programming
+  98(1-3):23--47. \doi{10.1007/s10107-003-0395-5}
+
+\bibitem[{Fleischer(2000)}]{Fleischer00}
+Fleischer LK (2000) Approximating fractional multicommodity flow independent of
+  the number of commodities. SIAM Journal on Discrete Mathematics
+  13(4):505--520. \doi{10.1137/S0895480199355754}
+
+\bibitem[{Galinier and Hao(1999)}]{GalinierH99coloring}
+Galinier P, Hao JK (1999) Hybrid evolutionary algorithms for graph coloring.
+  Journal of Combinatorial Optimization 3(4):379--397.
+  \doi{10.1023/A:1009823419804}
+
+\bibitem[{Garc{\'\i}a-Soriano and Schohn(2026)}]{GarciaSorianoS26}
+Garc{\'\i}a-Soriano D, Schohn A (2026) Approximate dual separation for the
+  cluster {LP}: a 1.387 approximation for correlation clustering. arXiv
+  preprint arXiv:2607.27829,
+  {\href{https://arxiv.org/abs/2607.27829}{{arXiv:2607.27829}}}
+
+\bibitem[{Garg and K{\"o}nemann(2007)}]{GargK07}
+Garg N, K{\"o}nemann J (2007) Faster and simpler algorithms for multicommodity
+  flow and other fractional packing problems. SIAM Journal on Computing
+  37(2):630--652. \doi{10.1137/S0097539704446232}
+
+\bibitem[{Gocht and Nordstr{\"o}m(2021)}]{GochtN21veripb}
+Gocht S, Nordstr{\"o}m J (2021) Certifying parity reasoning efficiently using
+  pseudo-{Boolean} proofs. In: Proceedings of the AAAI Conference on Artificial
+  Intelligence, vol~35. AAAI Press, Palo Alto, CA, pp 3768--3777,
+  \doi{10.1609/aaai.v35i5.16494}
+
+\bibitem[{Gocht et~al.(2020)Gocht, McBride, McCreesh, Nordstr{\"o}m, Prosser,
+  and Trimble}]{GochtMMNPT20}
+Gocht S, McBride R, McCreesh C, et~al (2020) Certifying solvers for clique and
+  maximum common (connected) subgraph problems. In: Principles and Practice of
+  Constraint Programming (CP 2020), Lecture Notes in Computer Science, vol
+  12333. Springer, pp 338--357, \doi{10.1007/978-3-030-58475-7_20}
+
+\bibitem[{Gottesb{\"u}ren et~al.(2020)Gottesb{\"u}ren, Hamann, Schoch,
+  Strasser, Wagner, and Z{\"u}hlsdorf}]{GottesburenHSSWZ20}
+Gottesb{\"u}ren L, Hamann M, Schoch P, et~al (2020) Engineering exact
+  quasi-threshold editing. In: 18th International Symposium on Experimental
+  Algorithms (SEA 2020), LIPIcs, vol 160. Schloss Dagstuhl -- Leibniz-Zentrum
+  f{\"u}r Informatik, pp 10:1--10:14, \doi{10.4230/LIPIcs.SEA.2020.10}
+
+\bibitem[{Gr{\"o}tschel and Wakabayashi(1989)}]{GrotschelW89}
+Gr{\"o}tschel M, Wakabayashi Y (1989) A cutting plane algorithm for a
+  clustering problem. Mathematical Programming 45(1-3):59--96.
+  \doi{10.1007/BF01589097}
+
+\bibitem[{Gr{\"o}tschel and Wakabayashi(1990)}]{GrotschelW90facets}
+Gr{\"o}tschel M, Wakabayashi Y (1990) Facets of the clique partitioning
+  polytope. Mathematical Programming 47(1-3):367--387. \doi{10.1007/BF01580870}
+
+\bibitem[{Guo(2009)}]{Guo09kernel}
+Guo J (2009) A more effective linear kernelization for cluster editing.
+  Theoretical Computer Science 410(8-10):718--726.
+  \doi{10.1016/j.tcs.2008.10.021}
+
+\bibitem[{Hausberger et~al.(2025)Hausberger, Faraj, and
+  Schulz}]{hausberger2025scc}
+Hausberger F, Faraj MF, Schulz C (2025) Scalable multilevel and memetic signed
+  graph clustering. In: Proceedings of the Symposium on Algorithm Engineering
+  and Experiments (ALENEX), pp 81--94, \doi{10.1137/1.9781611978339.7},
+  {\href{https://arxiv.org/abs/2208.13618}{{arXiv:2208.13618}}}
+
+\bibitem[{Hodges and Lehmann(1963)}]{HodgesL63}
+Hodges JL, Lehmann EL (1963) Estimates of location based on rank tests. The
+  Annals of Mathematical Statistics 34(2):598--611.
+  \doi{10.1214/aoms/1177704172}
+
+\bibitem[{Holm(1979)}]{Holm79}
+Holm S (1979) A simple sequentially rejective multiple test procedure.
+  Scandinavian Journal of Statistics 6(2):65--70
+
+\bibitem[{Huangfu and Hall(2018)}]{HuangfuH18}
+Huangfu Q, Hall JAJ (2018) Parallelizing the dual revised simplex method.
+  Mathematical Programming Computation 10(1):119--142.
+  \doi{10.1007/s12532-017-0130-5}
+
+\bibitem[{Irmai et~al.(2024)Irmai, Naumann, and Andres}]{irmai2024chorded}
+Irmai J, Naumann LF, Andres B (2024) Chorded cycle facets of the clique
+  partitioning polytope. arXiv preprint arXiv:2411.03407,
+  {\href{https://arxiv.org/abs/2411.03407}{{arXiv:2411.03407}}}
+
+\bibitem[{Karypis and Kumar(1998)}]{KarypisK98}
+Karypis G, Kumar V (1998) A fast and high quality multilevel scheme for
+  partitioning irregular graphs. SIAM Journal on Scientific Computing
+  20(1):359--392. \doi{10.1137/S1064827595287997}
+
+\bibitem[{Kellerhals et~al.(2021)Kellerhals, Koana, Nichterlein, and
+  Zschoche}]{KellerhalsKNZ21pace}
+Kellerhals L, Koana T, Nichterlein A, et~al (2021) The {PACE} 2021
+  parameterized algorithms and computational experiments challenge: Cluster
+  editing. In: Golovach PA, Zehavi M (eds) 16th International Symposium on
+  Parameterized and Exact Computation (IPEC 2021), LIPIcs, vol 214. Schloss
+  Dagstuhl -- Leibniz-Zentrum f{\"u}r Informatik, Dagstuhl, Germany, pp 1--18,
+  \doi{10.4230/LIPIcs.IPEC.2021.26}, article~26
+
+\bibitem[{Kirkpatrick et~al.(1983)Kirkpatrick, Gelatt, and
+  Vecchi}]{KirkpatrickGV83}
+Kirkpatrick S, Gelatt CD, Vecchi MP (1983) Optimization by simulated annealing.
+  Science 220(4598):671--680. \doi{10.1126/science.220.4598.671}
+
+\bibitem[{Koshimura et~al.(2022)Koshimura, Watanabe, Sakurai, and
+  Yokoo}]{koshimura2022concise}
+Koshimura M, Watanabe E, Sakurai Y, et~al (2022) Concise integer linear
+  programming formulation for clique partitioning problems. Constraints
+  27(1-2):99--115. \doi{10.1007/s10601-022-09326-z}
+
+\bibitem[{Kumar et~al.(2016)Kumar, Spezzano, Subrahmanian, and
+  Faloutsos}]{kumar2016bitcoin}
+Kumar S, Spezzano F, Subrahmanian VS, et~al (2016) Edge weight prediction in
+  weighted signed networks. In: IEEE 16th International Conference on Data
+  Mining (ICDM), pp 221--230, \doi{10.1109/ICDM.2016.0033}
+
+\bibitem[{Lange et~al.(2018)Lange, Karrenbauer, and Andres}]{lange2018partial}
+Lange JH, Karrenbauer A, Andres B (2018) Partial optimality and fast lower
+  bounds for weighted correlation clustering. In: Proceedings of the 35th
+  International Conference on Machine Learning (ICML), pp 2892--2901
+
+\bibitem[{Lange et~al.(2019)Lange, Andres, and Swoboda}]{LangeAS19persistency}
+Lange JH, Andres B, Swoboda P (2019) Combinatorial persistency criteria for
+  multicut and max-cut. In: Proceedings of the IEEE/CVF Conference on Computer
+  Vision and Pattern Recognition (CVPR). IEEE, Piscataway, NJ, pp 6086--6095,
+  \doi{10.1109/CVPR.2019.00625}
+
+\bibitem[{Leskovec and Krevl(2014)}]{LeskovecK14snap}
+Leskovec J, Krevl A (2014) {SNAP Datasets}: {Stanford} large network dataset
+  collection. \url{http://snap.stanford.edu/data}
+
+\bibitem[{Leskovec et~al.(2010{\natexlab{a}})Leskovec, Huttenlocher, and
+  Kleinberg}]{leskovec2010predicting}
+Leskovec J, Huttenlocher D, Kleinberg J (2010{\natexlab{a}}) Predicting
+  positive and negative links in online social networks. In: Proceedings of the
+  19th International Conference on World Wide Web (WWW), pp 641--650,
+  \doi{10.1145/1772690.1772756}
+
+\bibitem[{Leskovec et~al.(2010{\natexlab{b}})Leskovec, Huttenlocher, and
+  Kleinberg}]{leskovec2010signedchi}
+Leskovec J, Huttenlocher D, Kleinberg J (2010{\natexlab{b}}) Signed networks in
+  social media. In: Proceedings of the SIGCHI Conference on Human Factors in
+  Computing Systems (CHI), pp 1361--1370, \doi{10.1145/1753326.1753532}
+
+\bibitem[{Levinkov et~al.(2017)Levinkov, Kirillov, and
+  Andres}]{levinkov2017comparative}
+Levinkov E, Kirillov A, Andres B (2017) A comparative study of local search
+  algorithms for correlation clustering. In: German Conference on Pattern
+  Recognition (GCPR), pp 103--114, \doi{10.1007/978-3-319-66709-6_9}
+
+\bibitem[{Li et~al.(2021)Li, Pilipczuk, and Sorge}]{LiPS21}
+Li S, Pilipczuk M, Sorge M (2021) Cluster editing parameterized above
+  modification-disjoint {$P_3$}-packings. In: 38th International Symposium on
+  Theoretical Aspects of Computer Science (STACS 2021), LIPIcs, vol 187.
+  Schloss Dagstuhl -- Leibniz-Zentrum f{\"u}r Informatik, pp 49:1--49:16,
+  \doi{10.4230/LIPIcs.STACS.2021.49}
+
+\bibitem[{Lu et~al.(2022)Lu, Zhou, and Hao}]{LuZH22hybrid}
+Lu Z, Zhou Y, Hao JK (2022) A hybrid evolutionary algorithm for the clique
+  partitioning problem. IEEE Transactions on Cybernetics 52(9):9391--9403.
+  \doi{10.1109/TCYB.2021.3051243}
+
+\bibitem[{Lucena(2005)}]{Lucena05}
+Lucena A (2005) Non delayed relax-and-cut algorithms. Annals of Operations
+  Research 140(1):375--410. \doi{10.1007/s10479-005-3977-1}
+
+\bibitem[{McConnell et~al.(2011)McConnell, Mehlhorn, N{\"a}her, and
+  Schweitzer}]{McConnellMNS11}
+McConnell RM, Mehlhorn K, N{\"a}her S, et~al (2011) Certifying algorithms.
+  Computer Science Review 5(2):119--161. \doi{10.1016/j.cosrev.2010.09.009}
+
+\bibitem[{Miyauchi and Sukegawa(2015)}]{MiyauchiS15redundant}
+Miyauchi A, Sukegawa N (2015) Redundant constraints in the standard formulation
+  for the clique partitioning problem. Optimization Letters 9(1):199--207.
+  \doi{10.1007/s11590-014-0754-6}
+
+\bibitem[{Miyauchi et~al.(2018)Miyauchi, Sonobe, and
+  Sukegawa}]{miyauchi2018exact}
+Miyauchi A, Sonobe T, Sukegawa N (2018) Exact clustering via integer
+  programming and maximum satisfiability. In: Proceedings of the AAAI
+  Conference on Artificial Intelligence, \doi{10.1609/aaai.v32i1.11519}
+
+\bibitem[{de~Moura and Ullrich(2021)}]{deMouraU21lean4}
+de~Moura L, Ullrich S (2021) The {Lean} 4 theorem prover and programming
+  language. In: Automated Deduction -- {CADE} 28, Lecture Notes in Computer
+  Science, vol 12699. Springer, Cham, pp 625--635,
+  \doi{10.1007/978-3-030-79876-5_37}
+
+\bibitem[{Neumaier and Shcherbina(2004)}]{NeumaierS04safe}
+Neumaier A, Shcherbina O (2004) Safe bounds in linear and mixed-integer linear
+  programming. Mathematical Programming 99(2):283--296.
+  \doi{10.1007/s10107-003-0433-3}
+
+\bibitem[{Ovelg{\"o}nne and Geyer-Schulz(2013)}]{OvelgonneG13ensemble}
+Ovelg{\"o}nne M, Geyer-Schulz A (2013) An ensemble learning strategy for graph
+  clustering. In: Bader DA, Meyerhenke H, Sanders P, et~al (eds) Graph
+  Partitioning and Graph Clustering, Contemporary Mathematics, vol 588.
+  American Mathematical Society, Providence, RI, p 187--205,
+  \doi{10.1090/conm/588/11701}
+
+\bibitem[{Pan et~al.(2015)Pan, Papailiopoulos, Oymak, Recht, Ramchandran, and
+  Jordan}]{pan2015parallel}
+Pan X, Papailiopoulos D, Oymak S, et~al (2015) Parallel correlation clustering
+  on big graphs. In: Advances in Neural Information Processing Systems 28
+  (NeurIPS), pp 82--90,
+  {\href{https://arxiv.org/abs/1507.05086}{{arXiv:1507.05086}}}
+
+\bibitem[{Protti et~al.(2009)Protti, {Dantas da Silva}, and
+  Szwarcfiter}]{ProttiDS09modular}
+Protti F, {Dantas da Silva} M, Szwarcfiter JL (2009) Applying modular
+  decomposition to parameterized cluster editing problems. Theory of Computing
+  Systems 44(1):91--104. \doi{10.1007/s00224-007-9032-7}
+
+\bibitem[{Ruggles et~al.(2020)Ruggles, Veldt, and Gleich}]{ruggles2020parallel}
+Ruggles C, Veldt N, Gleich DF (2020) A parallel projection method for metric
+  constrained optimization. In: Proceedings of the SIAM Workshop on
+  Combinatorial Scientific Computing (CSC), pp 43--53,
+  \doi{10.1137/1.9781611976229.5},
+  {\href{https://arxiv.org/abs/1901.10084}{{arXiv:1901.10084}}}
+
+\bibitem[{Sanders and Schulz(2012)}]{SandersS12kaffpae}
+Sanders P, Schulz C (2012) Distributed evolutionary graph partitioning. In:
+  Proceedings of the 14th Workshop on Algorithm Engineering and Experiments
+  (ALENEX). SIAM, Philadelphia, PA, pp 16--29, \doi{10.1137/1.9781611972924.2}
+
+\bibitem[{Shaw(1998)}]{Shaw98}
+Shaw P (1998) Using constraint programming and local search methods to solve
+  vehicle routing problems. In: Principles and Practice of Constraint
+  Programming -- CP98, pp 417--431, \doi{10.1007/3-540-49481-2_30}
+
+\bibitem[{Shi et~al.(2021)Shi, Dhulipala, Eisenstat, Łącki, and
+  Mirrokni}]{shi2021scalable}
+Shi J, Dhulipala L, Eisenstat D, et~al (2021) Scalable community detection via
+  parallel correlation clustering. Proceedings of the VLDB Endowment
+  14(11):2305--2313. \doi{10.14778/3476249.3476282},
+  {\href{https://arxiv.org/abs/2108.01731}{{arXiv:2108.01731}}}
+
+\bibitem[{Sonthalia and Gilbert(2022)}]{SonthaliaG22project}
+Sonthalia R, Gilbert AC (2022) Project and forget: Solving large-scale metric
+  constrained problems. Journal of Machine Learning Research 23(326):1--54
+
+\bibitem[{Steffy and Wolter(2013)}]{SteffyW13valid}
+Steffy DE, Wolter K (2013) Valid linear programming bounds for exact
+  mixed-integer programming. INFORMS Journal on Computing 25(2):271--284.
+  \doi{10.1287/ijoc.1120.0501}
+
+\bibitem[{Sukegawa et~al.(2013)Sukegawa, Yamamoto, and
+  Zhang}]{SukegawaYZ13lagrangian}
+Sukegawa N, Yamamoto Y, Zhang L (2013) Lagrangian relaxation and pegging test
+  for the clique partitioning problem. Advances in Data Analysis and
+  Classification 7(4):363--391. \doi{10.1007/s11634-013-0135-5}
+
+\bibitem[{Swoboda and Andres(2017)}]{SwobodaA17multicut}
+Swoboda P, Andres B (2017) A message passing algorithm for the minimum cost
+  multicut problem. In: IEEE Conference on Computer Vision and Pattern
+  Recognition (CVPR 2017), pp 4990--4999, \doi{10.1109/CVPR.2017.530},
+  {\href{https://arxiv.org/abs/1612.05441}{{arXiv:1612.05441}}}
+
+\bibitem[{{The mathlib Community}(2020)}]{mathlib2020}
+{The mathlib Community} (2020) The {Lean} mathematical library. In: Proceedings
+  of the 9th ACM SIGPLAN International Conference on Certified Programs and
+  Proofs (CPP), pp 367--381, \doi{10.1145/3372885.3373824}
+
+\bibitem[{Tin{\'o}s et~al.(2015)Tin{\'o}s, Whitley, and Chicano}]{TinosWC15px}
+Tin{\'o}s R, Whitley D, Chicano F (2015) Partition crossover for pseudo-boolean
+  optimization. In: Proceedings of the 2015 ACM Conference on Foundations of
+  Genetic Algorithms XIII (FOGA). ACM, New York, NY, pp 137--149,
+  \doi{10.1145/2725494.2725497}
+
+\bibitem[{Tin{\'o}s et~al.(2020)Tin{\'o}s, Whitley, and Ochoa}]{TinosWO20gpx2}
+Tin{\'o}s R, Whitley D, Ochoa G (2020) A new generalized partition crossover
+  for the traveling salesman problem: Tunneling between local optima.
+  Evolutionary Computation 28(2):255--288. \doi{10.1162/evco_a_00254}
+
+\bibitem[{Tourani et~al.(2018)Tourani, Shekhovtsov, Rother, and
+  Savchynskyy}]{TouraniSRS18mplp}
+Tourani S, Shekhovtsov A, Rother C, et~al (2018) {MPLP++}: Fast, parallel dual
+  block-coordinate ascent for dense graphical models. In: Computer Vision --
+  ECCV 2018, Lecture Notes in Computer Science, vol 11208. Springer, Cham, pp
+  264--281, \doi{10.1007/978-3-030-01225-0_16}
+
+\bibitem[{Traag et~al.(2019)Traag, Waltman, and van Eck}]{TraagWvE19}
+Traag VA, Waltman L, van Eck NJ (2019) From {Louvain} to {Leiden}: guaranteeing
+  well-connected communities. Scientific Reports 9:5233.
+  \doi{10.1038/s41598-019-41695-z}
+
+\bibitem[{Veldt(2022)}]{veldt2022stc}
+Veldt N (2022) Correlation clustering via strong triadic closure labeling: Fast
+  approximation algorithms and practical lower bounds. In: Proceedings of the
+  39th International Conference on Machine Learning (ICML), pp 22060--22083,
+  {\href{https://arxiv.org/abs/2111.10699}{{arXiv:2111.10699}}}
+
+\bibitem[{Veldt et~al.(2018)Veldt, Gleich, and Wirth}]{veldt2018lambdacc}
+Veldt N, Gleich DF, Wirth A (2018) A correlation clustering framework for
+  community detection. In: Proceedings of the 2018 World Wide Web Conference
+  (WWW), pp 439--448, \doi{10.1145/3178876.3186110}
+
+\bibitem[{Veldt et~al.(2019)Veldt, Gleich, Wirth, and
+  Saunderson}]{veldt2019metric}
+Veldt N, Gleich DF, Wirth A, et~al (2019) Metric-constrained optimization for
+  graph clustering algorithms. SIAM Journal on Mathematics of Data Science
+  1(2):333--355. \doi{10.1137/18M1217152},
+  {\href{https://arxiv.org/abs/1806.01678}{{arXiv:1806.01678}}}
+
+\bibitem[{Wetzler et~al.(2014)Wetzler, Heule, and Hunt}]{WetzlerHH14drat}
+Wetzler N, Heule MJH, Hunt WA (2014) {DRAT-trim}: Efficient checking and
+  trimming using expressive clausal proofs. In: Theory and Applications of
+  Satisfiability Testing -- SAT 2014, Lecture Notes in Computer Science, vol
+  8561. Springer, Berlin, Heidelberg, pp 422--429,
+  \doi{10.1007/978-3-319-09284-3_31}
+
+\bibitem[{Whitley et~al.(2009)Whitley, Hains, and Howe}]{WhitleyHH09gpx}
+Whitley D, Hains D, Howe A (2009) Tunneling between optima: Partition crossover
+  for the traveling salesman problem. In: Proceedings of the Genetic and
+  Evolutionary Computation Conference ({GECCO}), pp 915--922,
+  \doi{10.1145/1569901.1570026}
+
+\bibitem[{Whitley et~al.(2010)Whitley, Hains, and Howe}]{WhitleyHH10hybrid}
+Whitley D, Hains D, Howe A (2010) A hybrid genetic algorithm for the traveling
+  salesman problem using generalized partition crossover. In: Parallel Problem
+  Solving from Nature -- PPSN XI, LNCS, vol 6238. Springer, Berlin, Heidelberg,
+  pp 566--575, \doi{10.1007/978-3-642-15844-5_57}
+
+\bibitem[{Wilcoxon(1945)}]{Wilcoxon45}
+Wilcoxon F (1945) Individual comparisons by ranking methods. Biometrics
+  Bulletin 1(6):80--83. \doi{10.2307/3001968}
+
+\bibitem[{Wittkop et~al.(2007)Wittkop, Baumbach, Lobo, and
+  Rahmann}]{WittkopBLR07force}
+Wittkop T, Baumbach J, Lobo FP, et~al (2007) Large scale clustering of protein
+  sequences with {FORCE} -- {A} layout based heuristic for weighted cluster
+  editing. BMC Bioinformatics 8:396. \doi{10.1186/1471-2105-8-396}
+
+\bibitem[{Wittkop et~al.(2010)Wittkop, Emig, Lange, Rahmann, Albrecht, Morris,
+  B{\"o}cker, Stoye, and Baumbach}]{WittkopEtAl10transclust}
+Wittkop T, Emig D, Lange S, et~al (2010) Partitioning biological data with
+  transitivity clustering. Nature Methods 7(6):419--420.
+  \doi{10.1038/nmeth0610-419}
+
+\bibitem[{Zhou et~al.(2016)Zhou, Hao, and Go{\"e}ffon}]{ZhouHG16threephase}
+Zhou Y, Hao JK, Go{\"e}ffon A (2016) A three-phased local search approach for
+  the clique partitioning problem. Journal of Combinatorial Optimization
+  32(2):469--491. \doi{10.1007/s10878-015-9964-9}
+
+\end{thebibliography}

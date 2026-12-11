@@ -1,0 +1,204 @@
+\begin{table}[!tbp]
+\centering
+\caption{SNAP graphs: checked lower bounds and certified gaps.  UB: the
+best archived clustering (re-checked from its file; -- if none was archived).
+Checked LB, one column per procedure: CertiFlip, the best of three runs of
+\SI{600}{s} (seeds 0--2; only on graphs whose support is below the threshold
+of Table~\ref{tab:instances}); R\&R packing, the ruin-and-recreate star
+packing alone; R\&R+LP, that packing followed by block LPs (\SI{1200}{s}); SLS,
+the star local search of Section~\ref{sec:dual} (\SI{600}{s}; $^k$: at most
+100 leaves per star); SLS+LP, the star local search followed by block LPs
+(\SI{600}{s} each); one run each with seed~0, the largest of these five in
+bold.  best checked LB: the largest checked bound of any archived
+certificate for the graph, including the further seeds and longer runs of
+Table~\ref{tab:snap-sls} ($^\S$: from the packing run of
+Table~\ref{tab:snap-eqtime}; $^\ddagger$: from a run of
+Table~\ref{tab:snap-sls}).  B\&B
+root: the root star-packing bound of the KaPoCE branch-and-bound (up to four
+hours), run on the graphs with at most $2.5\cdot10^4$ vertices; its packing
+was exported and accepted by our checker ($^\circ$ where not), $^\dagger$
+where it exceeds the best checked LB; t.o.: no bound within four hours;
+mem.: out of memory.  gap: $(\mathrm{UB}-\LB)/\LB$ with the best checked LB;
+gap$^*$: the same with the best value of any run of any solver instead of
+UB (reported, not archived, so not certified); tri.\ factor: best known value
+divided by the better of the two triangle packings.  Upper block:
+development graphs; lower block: held-out graphs.}
+\label{tab:snap-bounds}
+\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\begin{adjustbox}{max width=\textwidth}\input{tables/snap_bounds}\end{adjustbox}
+\end{table}
+
+\begin{table}[!tbp]
+\centering
+\caption{The metric LP restricted to $P$, solved by cutting planes with HiGHS
+on one core (budget \SI{1800}{s} with triangle rows and \SI{3600}{s} with
+star rows, \SI{7200}{s} on \texttt{ca-GrQc}), against the best checked bound
+of Table~\ref{tab:snap-bounds}, and the multicut dual bound of RAMA on the
+same support plus $|\Nt|$ (Section~\ref{sec:prelim}; default parameters, on
+one GPU; failed: the solver stopped with a CUDA illegal-address error; a
+value $\le0$ is the trivial bound up to the printing precision).  LP and RAMA values are in floating
+point and not certified.  A value in parentheses is that of the last LP when the budget
+ended during its solution; it is not the optimum of any relaxation and not a
+bound.  killed: the job's process died three times without a result, most
+likely for lack of memory; n.r.: not run.}
+\label{tab:snap-lp}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{adjustbox}{max width=\textwidth}\input{tables/snap_lp}\end{adjustbox}
+\end{table}
+
+\runinhead{Certified gaps.}  Every one of the \numSnapTotal{} graphs now has
+a checked lower bound (Table~\ref{tab:snap-bounds}).  On the \numSnapGapN{}
+graphs with an archived clustering, the largest checked bound certifies it
+within \numSnapGapLo{} to \numSnapGapHi{} (median \numSnapGapMedian{}); on
+the other \numSnapNoArch{} (\numSnapNoArchList{}) only gap$^*$, against the
+best value of any run, is available.  The triangle packings, the lower
+bounds used at this scale so far, leave gaps of \numBaseGapLo{} to
+\numBaseGapHi{} (median \numBaseGapMedian{}) on the graphs with a support.
+The median gap is \numSnapGapMedDev{} on the development graphs and
+\numSnapGapMedHeld{} on the held-out graphs.  The split is descriptive: the
+bound procedures were not evaluated out of sample (Section~\ref{sec:intro}),
+and the held-out set contains the denser social and citation networks and
+four of the five largest graphs.  The largest gaps are on
+\texttt{web-NotreDame} (\numSnapGapHi{}), a web graph with hubs of more than
+$10^4$ links, and on the held-out voting, citation and e-mail graphs
+\texttt{wiki-Vote}, \texttt{cit-HepPh} and \texttt{email-EuAll}; the column
+gap$^*$ shows that no solver we ran closes them from above, so we cannot
+tell how they divide between the two bounds.
+
+\runinhead{The star local search.}  With seed~0 and \SI{600}{s}, the star
+local search, alone or followed by block LPs, gives a larger bound than all of
+our earlier procedures on \numSlsBetter{} graphs and a smaller one on
+\numSlsBelow{} (\numSlsBelowList{}, where a \SI{1200}{s} ruin-and-recreate
+packing is larger; Table~\ref{tab:snap-eqtime}), and the only bound on
+\numSlsNew{} (\numSlsNewList{}), where the earlier implementation of the
+packing materialised the support and ran out of memory.  The largest change
+is on \numSlsTopGraph{}, whose gap falls from \numSlsTopOld{} to
+\numSlsTopNew{}; over the \numSnapGapOldN{} graphs that had a checked bound
+and an archived clustering before, the median gap falls from
+\numSnapGapOldMedian{} to \numSnapGapSameMedian{}.  A run took a median of
+\numSlsTimeMedian{}\,s and at most \numSlsTimeMax{}\,s, including the
+certificate: the time limit is checked between stars, and the stars are
+written as certificate rows directly, without building the support.  On
+\numSlsKmaxList{}, whose largest degrees are $2.9\cdot10^4$ and
+$7.6\cdot10^3$, the unrestricted search was killed three times for lack of
+memory (a star with $k$ leaves occupies $k+\binom k2$ pairs); with at most
+100 leaves per star it used about \SI{4}{GB} and finished.
+
+\runinhead{Seeds and convergence.}  The search stops on wall-clock time, so
+its result depends on the seed and on the speed of the machine
+(Table~\ref{tab:snap-sls}).  Over five seeds the range of its \SI{600}{s}
+bound is a median of \numSlsSeedSpreadMedian{} of its median and at most
+\numSlsSeedSpreadMax{} (\numSlsSeedSpreadMaxGraph{}).  Differences between
+single runs of this size carry no information about the methods.  On
+\numSlsNotConv{} of the \numSlsGraphsN{} graphs every round of the
+\SI{600}{s} run improved the packing, so the search was far from its
+stopping rule; on the largest graphs it completed only a few rounds.  Run for
+\SI{3600}{s} on the graphs with fewer than 100 rounds, all of them
+improving (\numSlsLongN{} runs finished), the bound rose by a median of \numSlsLongGainMedian{} and by
+up to \numSlsLongGainMax{} (\numSlsLongGainMaxGraph{};
+Figure~\ref{fig:sls-anytime}); on \numSlsLongFailList{} the longer run was
+killed three times, most likely for lack of memory, as its packing grows.  The gaps on these graphs are therefore partly
+a matter of budget.  The largest checked bound of a graph, which enters the
+column gap of Table~\ref{tab:snap-bounds}, is the maximum over all archived
+certificates for it, these longer runs and further seeds included; the last
+column of Table~\ref{tab:snap-sls} gives the gap of the single \SI{600}{s}
+run.
+
+\runinhead{Block LPs after the star local search.}  Starting the block LPs
+from the packing of the star local search (column SLS+LP, half of the
+\SI{1200}{s} for each phase) raised the checked bound above that packing on
+\numSlpGainPosAny{} of the \numSlpN{} graphs with a support, by more than
+$0.005\%$ on \numSlpGainPos{} of them, by a median of \numSlpGainMedian{} and
+by at most \numSlpGainMax{} on \numSlpGainMaxGraph{}, whose road network has
+many short cycles and few large induced stars.  This gain does not pay
+for the time: against the star local search run for the whole \SI{1200}{s}
+(equal nominal budget; measured medians \numEqLpTimeSls{}\,s and
+\numEqLpTimeSlp{}\,s, at most \numEqLpTimeSlpMax{}\,s for SLS+LP),
+SLS+LP is larger on only \numEqLpWins{} of the \numEqLpN{} graphs
+(\numEqLpWinList{}) and smaller on \numEqLpLoses{}; the difference has a
+median of \numEqLpMedian{} and ranges from \numEqLpMin{}
+(\numEqLpMinGraph{}) to \numEqLpMax{} (\numEqLpMaxGraph{}).  On the social,
+collaboration, citation and web graphs the time is better spent on the
+packing; the block LPs pay only where short cycles, not stars, carry the
+bound.  With the
+ruin-and-recreate packing as the start the block LPs had added a median of
+\numPlpGainMedian{} (column R\&R+LP), because that packing leaves more room;
+the comparison of the two uses of that budget with the ruin-and-recreate
+packing is in Appendix~\ref{app:eqtime}.
+
+\begin{table}[!tbp]
+\centering
+\caption{The star local search on the SNAP graphs (checked values).  rounds
+(impr.): rounds of the \SI{600}{s} run with seed~0 and the rounds among them
+that improved the packing; seed~0: its bound; spread: the range of the bound
+over seeds 0--4 at \SI{600}{s}, relative to its median;
+\SI{1200}{s}: one run of \SI{1200}{s} (seed~0) on the graphs with a support;
+SLS+LP: \SI{600}{s} of search followed by \SI{600}{s} of block LPs, as in
+Table~\ref{tab:snap-bounds}; \SI{3600}{s} and rounds: one run of
+\SI{3600}{s} on the graphs with fewer than 100 rounds at \SI{600}{s}, all
+improving; gap: $(\mathrm{UB}-\LB)/\LB$ of the archived clustering against
+the seed-0 run alone.}
+\label{tab:snap-sls}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\textwidth}\input{tables/snap_sls}\end{adjustbox}
+\end{table}
+
+\begin{figure}[!tbp]
+\centering
+\IfFileExists{figures/fig_sls_anytime.pdf}{\includegraphics[width=0.7\textwidth]{figures/fig_sls_anytime.pdf}}{\pending{}}
+\caption{The bound of the star local search over time in the \SI{3600}{s}
+runs, relative to its final checked value (intermediate values as reported
+by the search, logarithmic time axis; dotted line: \SI{600}{s}).}
+\label{fig:sls-anytime}
+\end{figure}
+
+\runinhead{The root bound of the branch-and-bound.}  On the graphs with at
+most $2.5\cdot10^4$ vertices, the root star-packing bound of the KaPoCE
+branch-and-bound finished within four hours on \numRootN{} graphs
+(Table~\ref{tab:snap-bounds}).  It exceeds all of our checked bounds on
+\numRootBetter{} of them (\numRootBetterList{}), by \numRootBetterLo{} to
+\numRootBetterHi{}, and is below them on the others (\numRootBelowList{}),
+by at most \numRootBelowMax{}.  Its star bound took \numRootTimeLo{}\,s to
+\numRootTimeHi{}\,h, against at most \numSlsTimeMax{}\,s for the star local
+search.  On \numRootTimeoutList{} it did not finish within the four hours,
+and on \numRootMemList{} it needs about \SI{11.6}{GB} and was killed in each
+of four runs on the machines with \SI{12.7}{GB}, the longest after
+\SI{3.8}{h}; its dense matrices, of which it keeps several with $n^2$
+entries, do not fit into memory above $2.5\cdot10^4$ vertices.  The two
+implement the same heuristic.  On \texttt{ca-HepPh} the root bound is larger by
+\numRootBetterLo{}, the size of the spread of our search over seeds; on
+\texttt{facebook} its margin of \numRootBetterHi{} exceeds that spread
+(Table~\ref{tab:snap-sls}), and our runs of up to \SI{1200}{s} do not close
+it.  We have not analysed whether this comes from the four-hour budget or
+from differences in the candidate generation of the two implementations.  Its
+packings use the same rows as ours, so we exported them from its code (a
+function of 13 lines that writes the stars of its final packing, centre
+first; \texttt{experiments/kapoce/}), converted each into a dual solution on
+$P$ and ran our checker on it.  The checker accepted all \numRootCert{}, each
+with the value KaPoCE reports: the same certificate format and checker
+certify the bounds of another solver.
+
+\runinhead{Strength of the relaxation.}  Table~\ref{tab:snap-lp} separates
+the strength of the relaxation from the way it is solved.  On
+\texttt{ca-GrQc} the metric LP on $P$ with triangle rows converges in
+\numGrqcTriTime{}\,s to \numGrqcTri{}, \numGrqcTriBelow{} below the best
+known value (which is \numGrqcTriGap{} above it).  With star rows the LP reaches \numGrqcStar{}, \numGrqcStarGap{} below
+the best known value and slightly above the best checked bound
+(\numGrqcBest{}), after \numGrqcStarTime{}\,s.  The triangle inequalities,
+which is what the classical metric LP has, are therefore far from sufficient
+on this graph; the star inequalities close almost all of the gap, and the
+anytime dual reaches nearly the same value in a tenth of the time.
+RAMA, a dual method for the multicut LP with cycle inequalities, run with
+its default parameters, stays below $\mathrm{LP}_P$ with triangle rows on
+every graph where that converged, consistent with the argument of
+Section~\ref{sec:prelim}.  Its values are not converged, however: they are
+below the better triangle packing, a feasible dual of the same cycle LP, on
+\numRamaBelowTri{} of the \numRamaOk{} graphs where it ran.  Its bound is at most
+\numRamaFracMax{} of the best checked bound (on \numRamaFracMaxGraph{}); on
+\numRamaNearZero{} graphs (\numRamaNearZeroList{}) it returned the trivial
+bound, zero up to its printing precision (six significant digits, which is
+up to $\pm50$ on \texttt{email-Enron}); and it stopped with a CUDA
+illegal-address error on \numRamaFailed{} graphs.

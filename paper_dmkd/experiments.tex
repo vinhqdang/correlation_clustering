@@ -1,0 +1,228 @@
+\section{Computational study}\label{sec:exp}
+
+This section answers the four research questions of Section~\ref{sec:intro}.  RQ1 asks how tight the bounds are at scale, RQ2 whether they can be verified independently, RQ3 how they compare with the exact-solver bounds, and RQ4 which network classes have large gaps.  Subsection~\ref{sec:exp-setup} fixes the protocol shared by all of them.
+
+\subsection{Setup}\label{sec:exp-setup}
+
+\runinhead{Implementation and machines.}  All methods are implemented in
+Python with Numba-compiled kernels (package \texttt{ccbench}).  LPs and MIPs
+are solved with HiGHS~1.15~\citep{HuangfuH18} and graph partitions are
+computed with METIS~\citep{KarypisK98}.  The runs of CertiFlip, of the
+star packings, of the metric LP on $P$ and of the head-to-head
+comparison were made on Google Colab virtual machines with two logical cores
+and \SI{12.7}{GB} of memory, one run per machine at a time, with the CPU model
+recorded in every result file (\numCpuModels; the AMD model on
+\numCpuAmd{}, the Intel model on all others).  The triangle packings, three of the
+KaPoCE root bounds on SNAP graphs, the rerun of its root bounds on the PACE
+exact track, SCC and the rows marked $^a$ in
+Table~\ref{tab:pace-primal} were run on 4-core workstations with several runs
+in parallel; these are marked where they appear.  The \SI{1800}{s} bound
+runs and the triangle LPs on every fourth PACE exact instance
+(Section~\ref{sec:exp-bounds}) were run on a laptop (\numCpuLocal), and RAMA
+on a laptop GPU.  Every run uses one thread.
+Budgets are wall-clock times; CPU times are recorded as well.
+
+\runinhead{Instances.}  Table~\ref{tab:instances} lists the SNAP
+graphs~\citep{LeskovecK14snap}, used as complete instances with $\Ep$ given by
+the edges (for signed networks, by the positive
+edges~\citep{leskovec2010signedchi,kumar2016bitcoin}).  Fifteen of them were
+used during development; the twelve held-out graphs were chosen afterwards to
+span $10^3$ to $10^6$ vertices and several graph classes.  They were fixed
+before any bound was computed on them and before any run of the protocol
+below; seven of them are also PACE heuristic-track instances and had been run
+once, in an earlier comparison of the two solvers made after the code was
+frozen (Appendix~\ref{app:devlog}).  We also use the 200
+instances of each track of PACE~2021~\citep{KellerhalsKNZ21pace}: the exact
+track ($n\le620$; 173 instances with known optimum and 27 open) and the
+heuristic track (up to $2\cdot10^6$ vertices).  Ten heuristic-track instances
+coincide with development graphs and seven with held-out graphs
+(Table~\ref{tab:instances}).
+
+\begin{table}[!tbp]
+\centering
+\caption{SNAP instances: vertices, edges, size of the distance-two support
+$P$ and role.  ``--'': the estimate $m+\sum_v\binom{\deg v}2$ of the support
+exceeds $3\cdot10^7$ pairs, a threshold fixed in advance from the memory of
+the machines; CertiFlip and the block LPs were not run on these graphs, the
+star packings were (Table~\ref{tab:snap-bounds}); $^\ast$: $|P|$ as measured
+by the ruin-and-recreate packing, which builds the support.  PACE: the
+heuristic-track instance with the same graph.}
+\label{tab:instances}
+\small
+\begin{adjustbox}{max width=\textwidth}\input{tables/instances}\end{adjustbox}
+\end{table}
+
+\runinhead{Lower bounds compared.}  All bounds are rounded up to integers.
+Bounds marked \emph{checked} are values returned by the checker of
+Section~\ref{sec:cert} from an archived certificate.
+\begin{itemize}
+\item \emph{Triangle packings}: a maximal pair-disjoint packing of bad
+triangles (the bound of MatchFlipPivot~\citep{veldt2022stc}) and a
+fractional packing by the Garg--K\"onemann scheme with
+$\varepsilon=0.05$~\citep{GargK07,Fleischer00}, scaled by its maximum load.
+\item \emph{Star local search} (SLS, checked): the star-packing local search
+of Section~\ref{sec:dual}, compiled C++ (\texttt{experiments/sstar},
+\texttt{g++ -O2}), for \SI{600}{s} on the SNAP graphs and \SI{60}{s} on the
+PACE exact track, the budget of the CertiFlip runs there, with seeds 0--4;
+seed~0 is reported unless stated otherwise.  It runs until the time limit,
+as a minimum time; the certificate is written from its stars without
+building the support.  On \texttt{com-Youtube} and \texttt{email-EuAll} a
+star has at most 100 leaves.  Controls: with the stopping rule of the KaPoCE
+branch-and-bound and \SI{60}{s} only as a cap (PACE exact, seeds 0--4; the
+rule counts rounds, so these runs were made partly on a 4-core cloud machine
+with a \SI{2.8}{GHz} Xeon, three at a time); \SI{300}{s} on the PACE
+instances closed only by the CertiFlip bound; \SI{1200}{s} on the SNAP graphs
+with a support; and \SI{3600}{s} on the SNAP graphs on which it did not
+approach its stopping rule within \SI{600}{s}.
+\item \emph{SLS, then block LPs} (SLS+LP, checked): the star local search for
+\SI{600}{s}, then METIS block sweeps from its packing for \SI{600}{s}, on the
+SNAP graphs with a support.
+\item \emph{Ruin-and-recreate star packing} (R\&R, checked): the greedy star
+packing on $P$ improved by ruin and recreate, installed as a dual solution
+without any LP.
+The number of iterations is set before the run from the iteration rate
+measured on the instance, so as to fill the budget; the measured running
+times, which can be well above it, are reported.
+\item \emph{Metric LP on $P$}: $\mathrm{LP}_P$ with triangle
+rows~\eqref{eq:t1}--\eqref{eq:t2} only, solved by cutting planes with HiGHS
+until no row is violated or the budget ends; and the same with star rows.
+These are LP values in floating point, reported to separate the strength of
+the relaxation from the dual method.
+\item \emph{CertiFlip bound} (checked): Theorem~\ref{thm:anytime}, as
+computed within CertiFlip, whose bound phase targets half of the remaining
+budget but does not interrupt a block LP (measured times in
+Section~\ref{sec:exp-time}), and, on a subset of PACE instances, with a long
+budget and one block covering the graph.
+\item \emph{R\&R, then block LPs} (R\&R+LP, checked): the ruin-and-recreate
+packing with half of a \SI{1200}{s} budget, followed by METIS block sweeps
+from it for the other half, as one procedure; by
+Theorem~\ref{thm:anytime}(b) the result is never below the packing it starts
+from.  One run per graph (seed~0) on the SNAP graphs with a support.
+\item \emph{RAMA}: the multicut dual of \citet{AbbasS22rama} (commit
+\texttt{ee459d6}, GPU solver, lower bound only) on the support $P$ with weight
+$+1$ on $\Ep$ and $-1$ on $\Nt$, plus $|\Nt|$ (Section~\ref{sec:prelim});
+run on a laptop GPU (NVIDIA RTX A2000).  RAMA prints its bound with six
+significant digits, and the values are not certified.
+\item \emph{KaPoCE root bounds}: the star-packing and $P_3$-packing bounds of
+the KaPoCE branch-and-bound~\citep{BlasiusEtAl22sea}.  On the PACE exact track
+we use the values published by its authors, and check them against a rerun
+without data reductions (Section~\ref{sec:exp-bounds}); these are not
+certified.  On the SNAP graphs with at most
+$2.5\cdot10^4$ vertices we ran its lower-bound program (branch \texttt{experiments}, commit
+\texttt{63079a9}, four-hour limit, one run per graph; three graphs on a
+4-core workstation, the others on the 2-core Colab machines) ourselves; its
+dense matrices do not fit into memory on the larger graphs.  On these graphs
+we also exported its final star packing and checked it as a certificate
+(Section~\ref{sec:exp-cert}).
+\end{itemize}
+
+\runinhead{Solvers compared.}  Pivot~\citep{AilonCN08}, the best of 50
+Pivot runs, MatchFlipPivot~\citep{veldt2022stc}, vertex-move local
+search~\citep{elsner2009bounding}, our multilevel Louvain-type local search,
+Leiden with the constant Potts model at resolution
+$1/2$~\citep{TraagWvE19,veldt2018lambdacc}, our iterated flipping local search,
+CertiFlip, PXMem, and KaPoCE~\citep{BlasiusEtAl21kapoceHeur}, the winner of both
+PACE~2021 tracks (heuristic version, commit \texttt{\numKapoceCommit}).  SCC~\citep{hausberger2025scc}
+optimises the objective of sparse signed graphs, in which a pair without an
+edge costs nothing, whereas here every non-edge is a negative pair.  We run it
+(commit \texttt{05d0849}, memetic version with one process) on the complete
+encoding, in which every non-adjacent pair is an explicit edge of weight
+$-1$.  This needs $\binom n2$ edges and is feasible on the PACE exact track
+(Section~\ref{sec:exp-bounds}) but not on the SNAP graphs.
+
+\subsection{Lower bounds on the PACE exact track}\label{sec:exp-bounds}
+
+This subsection answers RQ1, where the optimum is known, and RQ3, on the PACE benchmark.
+
+\input{exp_pace}
+
+\runinhead{Answer to RQ1 (PACE).}  On the 173 instances with known optimum, the checked star packing proves optimality on \numPaceKrOpt{} instances under the stopping rule of the branch-and-bound, and on \numPaceSlsOpt{} with a \SI{60}{s} budget; the two checked bounds together prove it on \numPaceBestOpt{} (mean LB/OPT \numPaceBestMean{}).  On the \numPaceOpen{} open instances the best checked bound exceeds the larger published root bound on \numPaceOpenImproved{}, and none is closed.  The bounds are therefore tight on most PACE instances, and the remaining gap is set by the bound rather than by the clustering, since the primal solvers find the best known value on almost all of them.
+
+\runinhead{Answer to RQ3 (PACE).}  The published root bound proves optimality on 79 instances and the same heuristic, under the same rule, on \numPaceKrOpt{}.  The checked bound is larger than the root bound on \numPaceKrAbove{} instances, equal on \numPaceKrEqual{} and smaller on \numPaceKrBelow{}.  The two are therefore equivalent where both run, and the larger count at \SI{60}{s} comes from running the same heuristic longer.  The block LPs add \numPaceCfOnlyKept{} instances on which more packing time does not help.
+
+\subsection{Certified gaps on SNAP graphs}\label{sec:exp-cert}
+
+This subsection answers RQ1 on the SNAP graphs, RQ3 through the root bound of the branch-and-bound where it runs, and RQ4 through the classes of graphs with the largest gaps.
+
+\input{exp_snap}
+
+\runinhead{Answer to RQ1 (SNAP).}  Every one of the \numSnapTotal{} graphs, with up to \numMaxCertN{} vertices, has a checked lower bound.  On the \numSnapGapN{} graphs with an archived clustering the certified gap is \numSnapGapLo{} to \numSnapGapHi{} (median \numSnapGapMedian{}), against \numBaseGapLo{} to \numBaseGapHi{} for triangle packings.  At this scale the bounds are therefore tight on most graphs, although on some the gap depends on the budget.
+
+\runinhead{Answer to RQ3 (SNAP).}  The root bound of the branch-and-bound finished on \numRootN{} graphs with at most $2.5\cdot10^4$ vertices.  It exceeds our best checked bound on \numRootBetter{} of them (\numRootBetterList{}), by at most \numRootBetterHi{}, and is below ours on the others.  Its packings pass the same checker, so the two bounds are compared as certified values.  Its bound could not be computed within four hours on \numRootTimeoutList{}, and it ran out of memory on \numRootMemList{}.
+
+\runinhead{Answer to RQ4.}  The largest certified gaps are on \texttt{web-NotreDame} (\numSnapGapHi{}) and on the voting, citation and e-mail graphs \texttt{wiki-Vote}, \texttt{cit-HepPh} and \texttt{email-EuAll}, on which no solver we ran closes the gap from above.  The median gap is \numSnapGapMedDev{} on the development graphs and \numSnapGapMedHeld{} on the held-out graphs.  Block LPs help where short cycles rather than large stars carry the bound, as on road networks, while on the social, collaboration, citation and web graphs the packing is the better use of time.  On the PACE instances the two checked bounds are equal on average below edge density $0.1$ (Table~\ref{tab:pace-density}).
+
+\subsection{Running times and checking}\label{sec:exp-time}
+
+This subsection answers RQ2, whether the bounds can be trusted, through the checking results and the cost of checking.
+
+The budgets are not hard limits (Section~\ref{sec:gap}, paragraph Budget).
+Of the \numOverPaceRuns{} CertiFlip runs on the PACE exact track with
+$T=\SI{60}{s}$, \numOverPaceCount{} took more than $1.01\,T$; the median
+wall-clock time was \numOverPaceMedian{}\,s and the maximum
+\numOverPaceMax{}\,s.  Of the \numOverSnapRuns{} runs on SNAP graphs with
+$T=\SI{600}{s}$, \numOverSnapCount{} took more than $1.01\,T$ (median
+\numOverSnapMedian{}\,s, maximum \numOverSnapMax{}\,s).  Of these,
+\numOverPaceLarge{} PACE runs and \numOverSnapLarge{} SNAP runs exceeded
+$1.2\,T$.  The bound phase of CertiFlip targets half of the remaining budget
+but does not interrupt a block LP.  On the PACE exact track it took a median
+of \numLbPaceMedian{}\,s and more than \SI{30}{s} on \numLbPaceOver{} of the
+\numLbPaceRuns{} runs (maximum \numLbPaceMax{}\,s); on the SNAP graphs a
+median of \numLbSnapMedian{}\,s and more than \SI{300}{s} on \numLbSnapOver{}
+of \numLbSnapRuns{} runs (maximum \numLbSnapMax{}\,s, on
+\texttt{email-Enron}).  The LP-rounding start (line~7 of
+Algorithm~\ref{alg:certiflip}) was executed on \numLpSeedPace{} of the PACE
+runs and improved the clustering on \numLpSeedPaceImproved{} of them, as a
+heuristic seed (the factor of Theorem~\ref{thm:certiflip}(c) assumes an exact
+LP solution and is not claimed for these runs); it was never executed on the
+SNAP graphs.  The large overruns come from steps that
+are not interrupted: single block LPs on \texttt{email-Enron}, and on the three
+PACE instances with 620 vertices and $9\cdot10^4$ to $2\cdot10^5$ edges the
+bound phase and, on two of them, the LP-rounding start with the local search
+after it (up to \SI{277}{s} on \texttt{exact199}).  The star local search
+checks its time limit between stars and took a median of
+\numSlsTimeMedian{}\,s (at most \numSlsTimeMax{}\,s) on the SNAP graphs and
+\numPaceSlsTimeMedian{}\,s (at most \numPaceSlsTimeMax{}\,s) on the PACE
+exact track, including its certificate.  The ruin-and-recreate packing
+fixes its number of iterations in advance from a measured rate; on the SNAP
+graphs (nominal \SI{600}{s}) it took \numPackTimeLo{} to \numPackTimeHi{}\,s,
+and on the PACE exact track (nominal \SI{60}{s}) a median of
+\numPackPaceMedian{}\,s, more than \SI{60}{s} on \numPackPaceOver{} of
+\numPackPaceRuns{} runs and at most \numPackPaceMax{}\,s.  The long packing
+followed by block LPs (nominal \SI{1200}{s}) took a median of
+\numPlpTimeMedian{}\,s and more than \SI{1260}{s} on \numPlpTimeOver{} graphs
+(at most \numPlpTimeMax{}\,s).  All times are in
+the archived result files.  The
+comparisons of different bound procedures in Sections~\ref{sec:exp-bounds}
+and~\ref{sec:exp-cert} are therefore at comparable, not equal, running
+times, except for the controls of the star local search, which compare it
+under the same stopping rule or the same nominal budget, with measured times reported; the head-to-head comparison
+of Appendix~\ref{sec:exp-h2h} is at equal elapsed time by construction.
+
+The checker accepted all \numCertPaceOk{} certificates of the PACE runs, all
+\numCertSnapOk{} of the CertiFlip runs on SNAP graphs and all
+\numCertPackOk{} of the star-packing runs when they were written, and
+rejected none.  After the review of the checker (Section~\ref{sec:cert}) we
+re-checked all \numRecheckCerts{} archived certificates, including those of
+the runs made after the review, together with the cost of each of the
+\numRecheckPaired{} archived clusterings stored with a certificate, and
+\numRecheckLabels{} standalone archived clusterings, with its final version (commit \texttt{\numCheckerCommit}) against freshly
+downloaded instance files whose hashes are looked up in the committed
+manifest and whose parser settings are taken from the committed instance
+table: \numRecheckOk{} of the \numRecheckN{} entries (certificates and
+standalone clusterings) were accepted, every accepted
+bound equals the one checked during its run, the slowest took
+\numRecheckMax{}\,s and all together \numRecheckTotal{}\,h
+(\texttt{results/mpc/recheck.csv} and \texttt{recheck\_local.csv};
+\texttt{experiments/recheck\_all.sh} repeats this check from scratch and
+compares the values).  The
+largest certificate, on \texttt{\numCheckMaxGraph}, has \numCheckMaxRows{}
+rows.  No accepted certificate uses the independence-number case of the
+star formula (\numAlphaRows{} rows), and the largest multiplier is
+\numMaxY{}.  Run without its compiled kernels
+(\texttt{NUMBA\_DISABLE\_JIT=1}), the checker accepted \numNojitN{}
+certificates, every fifth star local search and every tenth CertiFlip
+certificate of the PACE exact track and two on \texttt{ca-GrQc}, with the
+same values.
+
+\runinhead{Answer to RQ2.}  Every certificate was accepted by the checker when it was written, and none was rejected: \numCertPaceOk{} certificates of the PACE runs, \numCertSnapOk{} of the CertiFlip runs on SNAP graphs and \numCertPackOk{} of the star-packing runs.  After the review of the checker, all \numRecheckN{} archived entries (certificates and standalone clusterings) were re-checked against freshly downloaded instance files, and \numRecheckOk{} were accepted with the value checked during the run.  The checker has \numCheckerLines{} lines, shares no code with the solvers, and checks any certificate in at most \numRecheckMax{}\,s.  Its validity procedures are tested, not verified (Section~\ref{sec:cert}), so the trust placed in it is the trust in those tests and in the enumeration code.
